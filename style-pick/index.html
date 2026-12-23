@@ -21,7 +21,7 @@ header,footer{background:var(--deep);flex:none;padding:8px 12px}
 header div,footer div{max-width:560px;margin:auto;display:flex;align-items:center;gap:8px}
 header b{flex:1;text-align:center;font:700 clamp(17px,5.2vw,21px)/1.3 var(--serif);letter-spacing:-.01em;white-space:nowrap}
 header button{flex:none;width:50px;min-height:44px;padding:0;border:0;border-radius:12px;background:#ffffff1c;font-size:16px;font-weight:600}
-header button[hidden]{display:block;visibility:hidden}
+header button[hidden]{display:block;visibility:hidden}header #home[hidden],header #snd[hidden]{display:none}#snd{display:grid;place-items:center}
 /* 고민 → 색 → 코디, 어디까지 왔는지 */
 #bar{flex:none;height:3px;background:#ffffff1f}
 #bar i{display:block;height:100%;width:0;background:var(--brass);transition:width .35s ease}
@@ -109,7 +109,7 @@ dialog[open] .card{animation:rise .24s ease-out}@keyframes rise{from{transform:t
 </style>
 </head>
 <body>
-<header><div><button id="back" hidden>이전</button><b>실버루키 옷 추천</b><button id="home" hidden>처음</button></div></header>
+<header><div><button id="back" hidden>이전</button><b>실버루키 옷 추천</b><button id="home" hidden>처음</button><button id="snd" aria-label="효과음"></button></div></header>
 <div id="bar"><i></i></div>
 <main id="main"><div id="log" aria-live="polite"></div></main>
 <footer><div><button id="faq">궁금한 것</button><button id="ask">직접 물어보기</button></div></footer>
@@ -293,7 +293,7 @@ function line(){document.querySelectorAll("#log h2,#log .bot p,#log .ask,#log sm
 addEventListener("resize",line);document.fonts&&(document.fonts.ready.then(line),document.fonts.addEventListener("loadingdone",line));
 function draw(say){
  log.innerHTML=V[S.v]().join("");line();
- $("main").scrollTop=0;$("bar").firstChild.style.width=({where:34,kind:67,goods:100,look:100,top:34,fit:67,have:100,buy:100}[S.v]||0)+"%";$("back").hidden=$("home").hidden=!hist.length;
+ $("main").scrollTop=0;$("bar").firstChild.style.width=({where:34,kind:67,goods:100,look:100,top:34,fit:67,have:100,buy:100}[S.v]||0)+"%";$("back").hidden=$("home").hidden=!hist.length;$("snd").hidden=!!hist.length;
 }
 const snap=x=>({S,hist,cur,...x}),push=x=>{try{history.pushState(snap(x),"");return true}catch(e){return false}};let kept=true;
 function go(to,say){hist=[...hist,[S,cur]];S=to;cur=say||"";if(to.v==="start"){hist=[];cur=""}kept=push();draw(cur)}
@@ -312,6 +312,17 @@ $("back").onclick=()=>back();$("home").onclick=()=>go({v:"start"});
 const origin=()=>["faq","ans","ask"].includes(S.v)?S.from:S;
 $("faq").onclick=()=>{if(S.v!=="faq")go({v:"faq",from:origin()},"궁금한 것")};
 $("ask").onclick=()=>{if(S.v!=="ask")go({v:"ask",from:origin()},"직접 물어보기")};
+/* 효과음: 아빠 코디와 같은 소리, 끄면 두 화면 모두 꺼짐 */
+let snd=true,AC=null;try{snd=localStorage.getItem("sr_snd")!=="0"}catch(e){}
+function tone(t0,f0,f1,d,v,type){const o=AC.createOscillator(),g=AC.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f0,t0);o.frequency.exponentialRampToValueAtTime(f1,t0+d);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v,t0+.008);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g).connect(AC.destination);o.start(t0);o.stop(t0+d+.02)}
+function sfx(k){if(!snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();const n=AC.currentTime+.005;
+ if(k==="pick"){tone(n,520,780,.09,.16);tone(n+.06,780,1040,.1,.12)}else if(k==="zoom")tone(n,300,620,.16,.1,"triangle");
+ else if(k==="done"){tone(n,659,659,.2,.13);tone(n+.11,784,784,.2,.13);tone(n+.22,1047,1047,.42,.14)}else tone(n,900,620,.055,.12)}catch(e){}}
+const SPK=w=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="${w}"/></svg>`;
+function sndUI(){const b=$("snd");b.setAttribute("aria-pressed",snd);b.setAttribute("aria-label",snd?"효과음 켜짐":"효과음 꺼짐");b.innerHTML=SPK(snd?"M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13":"m22 9-6 6M16 9l6 6")}
+$("snd").onclick=()=>{snd=!snd;try{localStorage.setItem("sr_snd",snd?"1":"0")}catch(e){}sndUI();sfx("pick")};sndUI();
+document.addEventListener("click",e=>{const b=e.target.closest("button,a");if(!b||b.disabled||b.id==="snd")return;
+ if(b.dataset.item)return sfx("zoom");if(!b.dataset.to)return sfx("tap");const v=JSON.parse(b.dataset.to).v;sfx(v==="buy"||v==="have"?"done":"pick")},true);
 addEventListener("popstate",e=>load(e.state));
 const from=new URLSearchParams(location.hash.slice(1)),fb=from.get("b"),fs=from.get("s"),ft=from.get("t"),fresh=!history.state;
 load(history.state);try{if(fresh)history.replaceState(snap(),"",location.pathname)}catch(e){}
