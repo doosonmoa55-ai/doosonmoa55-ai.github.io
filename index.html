@@ -1,6 +1,26 @@
 <!DOCTYPE html>
 <html>
 <head>
+<script>
+/* 앱 안 창(인스타 · 페북 · 네이버)에서 바깥 링크 열기. 카톡 안은 그대로 둠 */
+(()=>{const ua=navigator.userAgent,IN=!/KAKAOTALK/i.test(ua)&&/; wv\)|Instagram|FBAN|FBAV|NAVER\(inapp/i.test(ua),AND=/Android/i.test(ua);
+/* 앱으로 넘기고, 넘어갔으면 true */
+const jump=(to,ms)=>new Promise(r=>{let out=false;const y=()=>{out=true},v=()=>{if(document.hidden)out=true};
+ document.addEventListener("visibilitychange",v);addEventListener("blur",y);addEventListener("pagehide",y);location.href=to;
+ setTimeout(()=>{document.removeEventListener("visibilitychange",v);removeEventListener("blur",y);removeEventListener("pagehide",y);r(out||document.hidden)},ms||1800)});
+const chrome=u=>"intent://"+u.replace(/^https?:\/\//,"")+"#Intent;scheme=https;action=android.intent.action.VIEW;package=com.android.chrome;end";
+const kakao=id=>"intent://plusfriend/chat/"+id+"?fromtype=web#Intent;scheme=kakaoplus;package=com.kakao.talk;end";
+window.SRAPP={IN,AND,jump,chrome,kakao};
+if(!IN)return;let busy=false;
+addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[target="_blank"]');if(!a||!/^https?:/.test(a.href))return;
+ const u=new URL(a.href);
+ if(u.origin===location.origin){e.preventDefault();location.href=a.href;return}
+ if(!AND)return;
+ e.preventDefault();if(busy)return;busy=true;
+ const k=u.hostname==="pf.kakao.com"&&/^\/(_[A-Za-z0-9]+)\/chat/.exec(u.pathname);
+ jump(k?kakao(k[1]):chrome(a.href)).then(ok=>{busy=false;if(!ok)location.href=a.href})},true)})();
+</script>
+
   <meta charset="utf-8">
   <title>실버루키 스타일랩</title>
   <style>
