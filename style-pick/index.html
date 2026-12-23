@@ -240,7 +240,7 @@ const V={
  news:()=>[bot(`<h2>${NEWS.ready?NEWS.title:"다음 이벤트 준비중"}</h2>${NEWS.ready?"":`<p>그동안 추운 날 입는 옷을 골랐습니다.</p>`}`),tiles(NEWS.items.map(([k,i])=>[...SHOP[k][i],k]))],
  faq:()=>[bot(`<h2>무엇이 궁금하세요?</h2>`),`<div class="opts two">${FAQ.map((f,i)=>btn(f[0],{v:"ans",i,from:S.from})).join("")}</div>`],
  ans:()=>[bot(`<h2>${FAQ[S.i][1]}</h2><p>${FAQ[S.i][2]}</p>`),`<div class="opts">${S.from&&S.from.v!=="start"?btn("보던 화면으로",S.from):btn("코디 받기",{v:"start"})}${btn("다른 질문",{v:"faq",from:S.from})}</div>`],
- ask:()=>[bot(`<h2>카톡으로 물어보세요</h2><p>오전 9시부터 밤 12시까지, 순서대로 답해 드립니다.</p><p>산 옷이 마음에 안 드실 때도 편하게 말씀하세요. 본인 사진은 보내지 않으셔도 됩니다.</p><a class="go kakao" href="${CHAT}" target="_blank" rel="noopener">카톡 상담 열기</a>`),`<div class="opts">${S.from&&S.from.v!=="start"?btn("보던 화면으로",S.from):btn("코디 받기",{v:"start"})}</div>`]
+ ask:()=>[bot(`<h2>카톡으로 물어보세요</h2><p>지금 입는 옷 색만 적어 주세요.<br>예: 남색 니트, 검정 바지</p><p>오전 9시 ~ 밤 12시에 답해 드립니다.</p><a class="go kakao" href="${CHAT}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">카톡 상담 열기</a>`),`<div class="opts">${S.from&&S.from.v!=="start"?btn("보던 화면으로",S.from):btn("코디 받기",{v:"start"})}</div>`]
 };
 const tiles=(a,kd,hint)=>`<div class="items">${a.map(it=>{const [n,c]=it[0].split(" · ");return `<button class="item" data-item='${JSON.stringify(it)}'>${icon(kd||kind(it[3],n),DYE[(c||"").split(",")[0]]||"#a98f6c")}<span><b>${kd?c:n}</b><small>${kd||hint?it[2]:c||it[2]}</small></span></button>`}).join("")}</div>`;
 const more=()=>`<div class="opts two">${btn(S.need==="party"?"구두도 볼래요":"신발도 볼래요",{v:"list",cat:"신발"})}${btn("다른 상의 색",{v:"top",need:S.need})}</div>`;
