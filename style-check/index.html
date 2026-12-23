@@ -637,7 +637,7 @@ const R={
   ${trio(o,"edit")}
   <button class="btn navy" data-act="save"><b class="stp">1</b>${LU.save} 이미지 저장</button>
   <a class="btn kakao" href="${LINKS.kakao}" target="_blank" rel="noopener"><b class="stp">2</b>${LU.kk} 카톡에 올리기</a>
-  <a class="btn" style="background:var(--navy);color:#fff" href="../style-pick/#b=${o.bot}&s=${o.shoe}" target="_blank" rel="noopener">이 코디 옷 보기 ${LU.go}</a>
+  <a class="btn" style="background:var(--navy);color:#fff" href="../style-pick/#t=${o.top}&b=${o.bot}&s=${o.shoe}" target="_blank" rel="noopener">이 코디 옷 보기 ${LU.go}</a>
   <details><summary>${LU.tip} 왜 이 점수인가요?</summary><ul><li>${tier(o).desc}</li>${L.map(x=>`<li>${x}</li>`).join("")}<li>${whyFor(o.top,o.bot)}</li>
    <li>위아래 밝기 ${p.light}/30 · 색 계열 ${p.family}/20 · 바지와 신발 ${p.shoe}/35 · 전체 균형 ${p.balance}/15${p.classic?` · 정석 조합 +${p.classic}`:""} (100점까지)</li>
    <li>${o.bot==="dn"?"청바지는 「컬러 추천」의 추천 색을 따르고, 점수는 실버루키가 정한 기준이에요.":"「컬러 체크」와 같은 계산법이에요."} 옷 색 조합 점수이고 외모 · 나이 · 체형 평가가 아니에요.</li>
