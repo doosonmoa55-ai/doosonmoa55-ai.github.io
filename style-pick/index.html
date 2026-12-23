@@ -33,6 +33,14 @@ h2{margin:0;font:700 clamp(21px,6.7vw,28px)/1.3 var(--serif);letter-spacing:-.02
 .bot.grow{flex:1 0 auto;display:flex;flex-direction:column;gap:12px;max-height:min(520px,calc(106vw + 46px))}
 .fit{flex:1 0 226px;display:flex;gap:16px;align-items:center}
 .pic{flex:0 0 51%;align-self:stretch;position:relative;border-radius:20px;background:var(--cream);overflow:hidden}
+.set{flex:1 0 auto;display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);gap:10px;min-height:236px;max-height:430px}
+.set .pic{border-radius:20px}.set .items{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(52px,1fr);gap:7px}
+.item .k{font-size:clamp(17px,5vw,20px);white-space:nowrap}
+.items.odd .item:last-child{grid-column:1/-1}
+.closet{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:clamp(50px,8.6vh,64px);padding:0 14px;border:0;border-radius:16px;background:var(--red);color:#fff;font-size:clamp(18px,5.3vw,21px);font-weight:600;white-space:nowrap;box-shadow:0 8px 20px -10px #000;transition:transform .12s ease}
+.closet:active{transform:scale(.97)}.closet svg{width:30px;height:30px}
+p{text-wrap:balance}.bot .lead{margin:-6px 0 0}
+.set:has(.odd){min-height:190px}@media(min-height:641px){.set .pic img{object-fit:cover}}
 .tag{position:absolute;right:8px;bottom:8px;padding:2px 8px;border-radius:8px;background:#18233fcc;color:#fff;font-size:13px}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .chg{display:grid;justify-items:start;gap:10px;font:700 21px/1.3 var(--serif)}
@@ -170,12 +178,12 @@ addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[targe
 <script>
 {
 /* ---------- 바꾸는 곳: 제품 · 색 · 추천 (품절이면 그 줄만 지우면 됩니다) ---------- */
-const CUR="https://www.musinsa.com/curator/goods/",CHAT="https://pf.kakao.com/_UPxmxaX/chat";
+const CUR="https://www.musinsa.com/curator/goods/",CHAT="https://pf.kakao.com/_UPxmxaX/chat",SHOPALL="https://www.musinsa.com/curator/shop/xYOFVYUQ";
 const SHOP={
- "바지":[["기모 밴딩 슬랙스 · 검정","kvWCyde9","어떤 상의에나"],["기모 밴딩 슬랙스 · 진회색","CBMmVvDc","검정이 무거울 때"],["기모 밴딩 슬랙스 · 회색","34dJZ0TG","남색 · 검정 상의에"],["넉넉한 슬랙스 · 회색","T7SSsH0z","허벅지가 편하게"],["기모 밴딩 슬랙스 · 남색","N4fHDVpy","회색 · 흰색 상의에"],["기모 밴딩 슬랙스 · 베이지","hvOBqPE9","남색 · 갈색 상의에"],["청바지 · 진청","2PXJGPZO","깔끔한 한 벌"],["청바지 · 연청","3dXIOz6J","주말 나들이"],["치노 · 단정하게","JYeVExNO","허리 밴딩, XL까지"],["치노 · 넉넉하게","rvOmT9pz","통이 편하고 42까지"]],
+ "바지":[["기모 밴딩 슬랙스 · 검정","kvWCyde9","어떤 상의에나"],["기모 밴딩 슬랙스 · 진회색","CBMmVvDc","검정 대신"],["기모 밴딩 슬랙스 · 회색","34dJZ0TG","남색 상의에"],["넉넉한 슬랙스 · 회색","T7SSsH0z","허벅지가 편하게"],["기모 밴딩 슬랙스 · 남색","N4fHDVpy","회색 상의에"],["기모 밴딩 슬랙스 · 베이지","hvOBqPE9","갈색 상의에"],["청바지 · 진청","2PXJGPZO","깔끔한 한 벌"],["청바지 · 연청","3dXIOz6J","주말 나들이"],["치노 · 단정하게","JYeVExNO","허리 밴딩"],["치노 · 넉넉하게","rvOmT9pz","42까지"]],
  "니트":[["라운드 니트 · 회색","YAI5GZnv","어떤 바지에나"],["라운드 니트 · 하늘색","rPGzSJJw","얼굴이 밝아 보이게"],["라운드 니트 · 버건디","OK2Wq7is","색 하나 더할 때"],["라운드 니트 · 아이보리","5M6EtTGh","검정 바지와 밝게"],["캐시미어 니트 · 10색","0yHGmkeE","좋은 니트 한 벌"],["라운드 니트 · 10색","qbuI1EVc","색을 골라 입기"],["니트 조끼 · 검정","dinmTxvJ","셔츠 위에 단정하게"],["가디건 · 버건디","s9gbsyeT","실내에서 편하게"]],
  "셔츠":[["옥스포드 셔츠 · 흰색","zcBQ8ZQm","니트 안에"],["옥스포드 셔츠 · 하늘색","zLjeYnfJ","모임 · 출근"],["코듀로이 셔츠 · 갈색","rcCrjcAQ","겉옷처럼"],["모크넥 티 · 흰색","nPhaSoIS","재킷 안에"]],
- "겉옷":[["코트 · 회갈색","ACLnvuUM","흰머리와 부드럽게"],["코트 · 검정","DEnaZrHl","격식 있는 자리"],["코트 · 남색","HsQk4br9","검정보다 부드럽게"],["가벼운 패딩 · 진갈색","16YejVMT","모자 달려 따뜻하게"],["해링턴 재킷 · 남색","K1jmUJO8","봄가을"]],
+ "겉옷":[["코트 · 회갈색","ACLnvuUM","흰머리와 부드럽게"],["코트 · 검정","DEnaZrHl","격식 있는 자리"],["코트 · 남색","HsQk4br9","부드러운 인상"],["가벼운 패딩 · 진갈색","16YejVMT","모자 달려 따뜻하게"],["해링턴 재킷 · 남색","K1jmUJO8","봄가을"]],
  "신발":[["흰 운동화 · 나이키","bvFn2Wen","바지 · 청바지에"],["편한 운동화 · 르무통","Ev24Zi6Q","많이 걷는 날"],["로퍼 · 진갈색","Fl63N8nO","남색 · 베이지 바지에"],["로퍼 · 검정","LXTDfLSi","끈 없이 편하게"],["페니 로퍼 · 검정","nk9gQ0x7","모임 · 출근"],["정장 구두 · 검정, 갈색","3F3XicT3","정장 · 슬랙스에"],["스웨이드 로퍼 · 갈색","kQ3INoTD","청바지에"],["스웨이드 부츠 · 3색","hVnRvS5H","슬랙스 · 청바지에"]],
  "소품":[["니트 머플러 · 3색","TE6jBp3G","분위기만 바꿀 때"],["가죽 장갑 · 검정","kC9Fc3h2","코트에"],["가죽 장갑 · 갈색","eCNBSGoR","회갈색 코트에"]]
 };
@@ -189,16 +197,16 @@ const PLAN={
  match:{bk:["gy","dn"],nv:["be","gy"],gy:["nv","dn"],wh:["nv","dn"],be:["dn","nv"],br:["be","gy"],sk:["nv","bk"],bu:["be","dn"]},
  party:{bk:["gy","be"],nv:["gy","be"],gy:["nv","ch"],wh:["gy","nv"],be:["ch","nv"],br:["gy","be"],sk:["ch","nv"],bu:["gy","be"]}
 };
-const NEED={dark:["젊어 보이고 싶어요","어두운 바지보다 한결 산뜻해 보입니다."],belly:["배가 신경 쓰여요","허리는 밴딩으로 편하게. 상의는 엉덩이를 살짝 덮는 길이로."],match:["색 맞추기가 어려워요","상의는 그대로. 바지 색 하나만 바꾸면 됩니다."],party:["중요한 날 옷이 필요해요","신발은 진갈색 구두로 마무리하세요."]};
+const NEED={dark:["젊어 보이고 싶어요","어두운 바지보다 한결 산뜻해 보입니다."],belly:["배가 신경 쓰여요","상의는 엉덩이를 살짝 덮는 길이로."],match:["색 맞추기가 어려워요","바지 색 하나만 바꾸면 됩니다."],party:["중요한 날 옷이 필요해요","신발은 진갈색 구두로 마무리하세요."]};
 const FAQ=[
- ["수수료는?","네, 받습니다.","이 링크로 사시면 실버루키가 수수료를 받습니다. 손님이 더 내시는 돈은 없습니다."],
- ["가격은?","제품을 누르면 나옵니다.","가격이 자주 바뀌어 여기에는 적지 않습니다. 부담되시면 집에 있는 옷으로 충분합니다."],
- ["사이즈는?","잘 맞는 옷과 비교하세요.","집에서 가장 편한 옷의 가슴과 허리 너비를 재서, 제품의 사이즈표와 맞춰 보세요."],
+ ["수수료는?","네, 받습니다.","이 링크로 사시면|실버루키가 수수료를 받습니다. 손님이 더 내시는 돈은 없습니다."],
+ ["가격은?","제품을 누르면 나옵니다.","가격이 자주 바뀌어 적지 않습니다. 부담되시면 집에 있는 옷으로 충분합니다."],
+ ["사이즈는?","잘 맞는 옷과 비교하세요.","편한 옷의 가슴과 허리 너비를 재서,|제품의 사이즈표와 맞춰 보세요."],
  ["언제 와요?","사이즈를 고르면 나옵니다.","제품 화면에 도착 예정일이 나옵니다. 급한 날이면 꼭 먼저 보세요."],
- ["품절이면?","다른 색으로 보세요.","코디 화면에서 「다른 색」을 누르시면 됩니다."],
+ ["품절이면?","다른 색으로 보세요.","「다른 색」을 누르시면 됩니다."],
  ["교환·환불은?","산 곳에서 처리합니다.","무신사 주문 내역에서 신청하세요. 입어 보실 때 태그는 떼지 마세요."],
  ["매장 구매는?","매장에서 사셔도 됩니다.","코디 그림을 직원에게 보여 주세요. 비슷한 색이면 충분합니다."],
- ["누가 답해요?","미리 정해 둔 답입니다.","실버루키가 정한 기준으로 바로 나옵니다. 코디 그림은 이해를 돕기 위해 AI로 만들었습니다."]
+ ["누가 답해요?","미리 정해 둔 답입니다.","실버루키가 정한 기준으로 바로 나옵니다. 코디 그림은 이해를 돕기 위해|AI로 만들었습니다."]
 ];
 /* 바지: 어디 가세요 → 종류 → 제품. items = SHOP 바지 순서 · 비어 있으면 「준비중」 */
 const KIND={
@@ -212,6 +220,11 @@ const HUE={"회갈색":"흰머리와 부드럽게","남색":"검정보다 부드
 const WHERE={party:["결혼식 · 모임","bk_gy_d",["sl","wd"]],work:["출근 · 약속","sk_nv_s",["sl","ch"]],trip:["주말 나들이","wh_dn_s",["jn","ch"]],home:["산책 · 집 근처","gy_dn_s",["wd","jn"]]};
 /* 아빠 코디에서 넘어온 색 → SHOP 순서. [바지 순서, 같은 색이면 1] */
 const MATCH={bk:[[0],1],ch:[[1],1],gy:[[2,3],1],nv:[[4],1],be:[[5],1],dn:[[6,7],1],lg:[[2,3],0],wh:[[5],0],cr:[[5],0],iv:[[5],0],kh:[[5],0],cm:[[5],0],br:[[5],0],ol:[[5],0]};
+/* 한 벌: 상의 색 → 니트 순서(없는 색은 10색 니트) · 신발 · 겉옷 */
+const KNITS={gy:0,lg:0,sk:1,bu:2,wh:3,iv:3,cr:3,be:3},IN10={bk:"검정",nv:"남색",br:"갈색",ch:"진회색"};   /* IN10 = 10색 니트에 실제로 있는 색(2026-12-23 확인) */
+const outer=(top,b,need)=>need!=="party"&&(b==="dn"||b==="be")?3:["bk","nv","bu","br","ol","kh"].includes(top)?0:2;
+const part=(label,cat,i)=>[...SHOP[cat][i],cat,label];
+const wear=(top,b,need)=>({top:IN10[top]?["라운드 니트 · "+IN10[top]+", 10색 중 선택",...SHOP["니트"][5].slice(1),"니트","상의"]:part("상의","니트",KNITS[top]??5),shoe:part("신발","신발",need==="party"?5:0),out:part("겉옷","겉옷",outer(top,b,need))});
 const NAME={bk:"검정",ch:"진회색",gy:"회색",nv:"남색",be:"베이지",dn:"청색",lg:"밝은 회색",wh:"흰색",cr:"크림색",iv:"아이보리",kh:"카키색",cm:"카멜색",br:"갈색",ol:"올리브색"};
 const SHOES={wh:[0,1],br:[2,5],bk:[3,4],sb:[1],kb:[1]};
 /* 이벤트 뉴스: 제목 · 끝나는 날 · 제품(품목, 순서). 끝나는 날이 지나면 버튼이 사라집니다 */
@@ -228,7 +241,7 @@ const SHAPE={
  "신발":["M5 19l11-2c4 7 12 9 20 11 6 1 8 4 8 9H5Z","M5 33h39M18 24l5-3M23 27l4-3"],"부츠":["M9 7h12v14c6 5 21 4 22 16H9Z","M9 33h34"],
  "로퍼":["M5 18h13c3 7 13 8 20 10 5 1 6 4 6 9H5Z","M5 33h39M19 19c-1 4-1 6-3 8M23 23c-1 2-2 4-4 6"],
  "소품":["M12 8c6 6 18 6 24 0l3 6c-3 4-7 6-9 6l3 22H23l-1-22c-5 0-10-2-13-6Z","M24 37h9"],
- "점퍼":[KNIT,"M24 10v31M13 20h22M13 27h22M13 34h22M17 8c2 4 12 4 14 0"],"재킷":[KNIT,"M24 10v31M13 37h22M17 8c2 4 12 4 14 0M16 28l3-3M32 28l-3-3"],"장갑":["M15 44V30l-7-8c-2-3 2-6 5-3l4 4V9c0-4 5-4 5 0V6c0-3 5-3 5 0v3c0-3 5-3 5 1v4c0-3 5-3 5 1v15l-3 14Z","M15 38h20"]};
+ "옷장":["M8 34 24 22l16 12c2 2 1 5-2 5H10c-3 0-4-3-2-5Z","M24 22v-4c5-1 5-8 0-8-3 0-4 2-4 4"],"점퍼":[KNIT,"M24 10v31M13 20h22M13 27h22M13 34h22M17 8c2 4 12 4 14 0"],"재킷":[KNIT,"M24 10v31M13 37h22M17 8c2 4 12 4 14 0M16 28l3-3M32 28l-3-3"],"장갑":["M15 44V30l-7-8c-2-3 2-6 5-3l4 4V9c0-4 5-4 5 0V6c0-3 5-3 5 0v3c0-3 5-3 5 1v4c0-3 5-3 5 1v15l-3 14Z","M15 38h20"]};
 const icon=(k,c)=>`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="${SHAPE[k][0]}" fill="${c}" stroke="#18233f59" stroke-width="1.2" stroke-linejoin="round"/><path d="${SHAPE[k][1]}" fill="none" stroke="#9c9c9c" stroke-width="1.3" stroke-linecap="round"/></svg>`;
 const kind=(k,n)=>/부츠/.test(n)?"부츠":/로퍼/.test(n)?"로퍼":/장갑/.test(n)?"장갑":/패딩/.test(n)?"점퍼":/재킷/.test(n)?"재킷":k;
 const pic=k=>IMG[k];
@@ -241,36 +254,45 @@ const pc=b=>b==="dn"?"청바지":COLOR[b][0]+" 바지";
 const ro=w=>{const j=(w.charCodeAt(w.length-1)-44032)%28;return w+(j&&j!==8?"으로":"로")};
 const btn=(t,to,c="")=>`<button class="${c}" data-to='${JSON.stringify(to)}' data-say="${t}">${t}</button>`;
 const bot=h=>`<section class="bot in">${h}</section>`;
-const link=(it,t)=>`<a class="go" href="${CUR+it[1]}" target="_blank" rel="sponsored noopener">${t}</a>`;
-const FEE=`<p class="fee">무신사 큐레이터 활동의 일환으로, 구매가 발생할 시 실버루키가 일정 수수료를 제공받습니다.</p>`;
+const link=(it,t)=>`<a class="go" href="${/^http/.test(it[1])?it[1]:CUR+it[1]}" target="_blank" rel="sponsored noopener">${t}</a>`;
+const FEE=`<p class="fee">무신사 큐레이터 활동의 일환으로, 구매가 발생할 시<br>실버루키가 일정 수수료를 제공받습니다.</p>`;
 const pants=()=>PLAN[S.need][S.top][S.n||0];
 const item=()=>SHOP["바지"][S.need==="belly"&&pants()==="gy"?3:S.need==="dark"&&pants()==="dn"?7:PANTS[pants()]];
 const V={
  start:()=>[bot(`<h2>무엇이 고민이세요?</h2>`),`<div class="opts row">${newsOn()?`<button class="news${NEWS.ready?" on":""}" data-to='{"v":"news"}'><i class="th">${icon("소품","#ffd45c")}</i><span>이벤트 뉴스</span><em>${NEWS.ready?"NEW":"준비중"}</em></button>`:""}${Object.keys(NEED).map(k=>`<button data-to='${JSON.stringify({v:"top",need:k})}'><i class="th" style="background-image:url(${pic(LOOK[k])})"></i><span>${NEED[k][0]}</span></button>`).join("")}<button data-to='{"v":"shop"}'><i class="th">${icon("겉옷","#988c7d")}</i><span>바로 옷 볼래요</span></button></div>`],
  top:()=>[bot(`<h2>자주 입는 상의 색은?</h2>`),`<div class="opts col">${TOPS.map(t=>`<button data-to='${JSON.stringify({v:"fit",need:S.need,top:t,n:0})}' data-say="${COLOR[t][0]}">${icon("니트",COLOR[t][1])}${COLOR[t][0]}</button>`).join("")}</div>`],
  fit:()=>{const b=pants(),o={need:S.need,top:S.top,n:S.n||0};
-  return [`<section class="bot grow in"><h2>바지만 ${ro(b==="dn"?"청바지":COLOR[b][0])} 바꾸세요</h2><div class="fit"><div class="pic"><img src="${pic(S.top+"_"+b+"_"+(S.need==="party"?"d":"s"))}" alt="${COLOR[S.top][0]} 상의와 ${pc(b)}를 입은 모습">${TAG?`<small class="tag">${TAG}</small>`:""}</div><div><div class="chg">${icon("바지",COLOR[b][1])}${pc(b)}</div><p>${NEED[S.need][1]}</p></div></div></section>`,
+  return [`<section class="bot grow in"><h2>바지만 ${ro(b==="dn"?"청바지":COLOR[b][0])} 바꾸세요</h2><p class="lead">${NEED[S.need][1]}</p><div class="fit"><div class="pic"><img src="${pic(S.top+"_"+b+"_"+(S.need==="party"?"d":"s"))}" alt="${COLOR[S.top][0]} 상의와 ${pc(b)}를 입은 모습">${TAG?`<small class="tag">${TAG}</small>`:""}</div><div><div class="chg">${icon("바지",COLOR[b][1])}${pc(b)}</div></div></div></section>`,
    `<p class="ask">집에 이런 바지 있으세요?</p><div class="opts low three">${btn("있어요",{v:"have",...o})}${btn("없어요",{v:"buy",...o})}${btn(o.n?"처음 색":"다른 색",{v:"fit",...o,n:o.n?0:1})}</div>`]},
- have:()=>[bot(`<h2>새로 사실 것 없습니다.</h2><p>${COLOR[S.top][0]} 상의에 ${pc(pants())}, 이대로 입으세요.</p>`),more()],
- buy:()=>{const it=item();return [bot(`<h2>${it[0]}</h2><p>누르면 지금 가격과 사이즈, 도착 날짜가 나옵니다.</p>${link(it,"제품 보기")}${FEE}`),more()]},
- shop:()=>[bot(`<h2>무엇을 찾으세요?</h2>`),`<div class="opts two cat">${Object.keys(SHOP).map(k=>`<button data-to='${JSON.stringify(k==="바지"?{v:"where"}:k==="겉옷"?{v:"hue"}:{v:"list",cat:k})}'>${icon(k,{"바지":"#8a8d93","니트":"#6d2531","셔츠":"#a9c3dc","겉옷":"#988c7d","신발":"#4a3326","소품":"#26345a"}[k])}${k}</button>`).join("")}</div>`],
+ have:()=>[bot(`<h2>새로 사실 것 없습니다</h2><p>함께 입기 좋은 옷입니다.</p>`),(w=>set(shotOf(),[w.top,w.shoe,w.out]))(wear(S.top,pants(),S.need)),closet(),more()],
+ buy:()=>{const w=wear(S.top,pants(),S.need);return [bot(`<h2>한 벌로 골랐습니다</h2>`),set(shotOf(),[w.top,[...item(),"바지","바지"],w.shoe,w.out]),closet(),more()]},
+ shop:()=>[bot(`<h2>무엇을 찾으세요?</h2>`),`<div class="opts two cat">${Object.keys(SHOP).map(k=>`<button data-to='${JSON.stringify(k==="바지"?{v:"where"}:k==="겉옷"?{v:"hue"}:{v:"list",cat:k})}'>${icon(k,{"바지":"#8a8d93","니트":"#6d2531","셔츠":"#a9c3dc","겉옷":"#988c7d","신발":"#4a3326","소품":"#26345a"}[k])}${k}</button>`).join("")}</div>`,closet()],
  where:()=>[bot(`<h2>어디 가세요?</h2>`),`<div class="opts row tall">${Object.keys(WHERE).map(k=>`<button data-to='${JSON.stringify({v:"kind",w:k})}'><i class="th" style="background-image:url(${pic(WHERE[k][1])})"></i><span>${WHERE[k][0]}</span></button>`).join("")}</div><button class="sub" data-to='{"v":"kind"}'>종류로 고르기</button>`],
- kind:()=>[bot(`<h2>어떤 바지로 할까요?</h2>${S.w?`<p>${WHERE[S.w][0]}에 어울리는 종류입니다.</p>`:""}`),`<div class="opts row tall">${(S.w?WHERE[S.w][2]:Object.keys(KIND)).map(k=>{const x=KIND[k],n=x.items.length;return `<button ${n?`data-to='${JSON.stringify({v:"goods",k,w:S.w})}'`:'disabled class="wait"'}><i class="th">${icon(k,x.c)}</i><span>${x.t}<small>${x.d}</small></span>${n?"":"<em>준비중</em>"}</button>`}).join("")}</div>${S.w?`<button class="sub" data-to='{"v":"kind"}'>다른 종류도 보기</button>`:""}`],
+ kind:()=>[bot(`<h2>어떤 바지로 할까요?</h2>${S.w?`<p>${WHERE[S.w][0]}에 어울립니다.</p>`:""}`),`<div class="opts row tall">${(S.w?WHERE[S.w][2]:Object.keys(KIND)).map(k=>{const x=KIND[k],n=x.items.length;return `<button ${n?`data-to='${JSON.stringify({v:"goods",k,w:S.w})}'`:'disabled class="wait"'}><i class="th">${icon(k,x.c)}</i><span>${x.t}<small>${x.d}</small></span>${n?"":"<em>준비중</em>"}</button>`}).join("")}</div>${S.w?`<button class="sub" data-to='{"v":"kind"}'>다른 종류도 보기</button>`:""}`],
  goods:()=>[bot(`<h2>${KIND[S.k].t}, ${KIND[S.k].ask||"색을 고르세요"}</h2>`),tiles(KIND[S.k].items.map(i=>[...SHOP["바지"][i],"바지"]),S.k)+`<button class="sub" data-to='${JSON.stringify({v:"kind",w:S.w})}'>다른 종류 보기</button>`],
  hue:()=>[bot(`<h2>겉옷은 이 색을 권합니다</h2>`),`<div class="opts row tall">${Object.keys(HUE).map(c=>`<button data-to='${JSON.stringify({v:"outer",c})}'><i class="th hue" style="background:${DYE[c]}"></i><span>${c}<small>${HUE[c]}</small></span></button>`).join("")}</div>`],
- outer:()=>[bot(`<h2>${S.c} 겉옷, 종류를 고르세요</h2><p>${HUE[S.c]} 어울리는 색입니다.</p>`),tiles(SHOP["겉옷"].filter(x=>x[0].endsWith("· "+S.c)).map(x=>[...x,"겉옷"]),0,1)+`<button class="sub" data-to='{"v":"hue"}'>다른 색 보기</button>`],
- look:()=>{const m=MATCH[S.b],near=!COLOR[S.b]||!m[1],nm=NAME[S.b];
-   return [bot(`<h2>${near?"가까운 색 바지":S.b==="dn"?"청바지":nm+" 바지"}와 신발입니다</h2>${near?`<p>${nm} 바지는 아직 없어 가까운 색으로 골랐습니다.</p>`:""}`),tiles([...m[0].map(i=>[...SHOP["바지"][i],"바지"]),...SHOES[S.s].map(i=>[...SHOP["신발"][i],"신발"])])+`<button class="sub" data-to='{"v":"shop"}'>다른 옷 보기</button>`]},
+ outer:()=>[bot(`<h2>${S.c} 겉옷, 종류를 고르세요</h2><p>${HUE[S.c]} 어울립니다.</p>`),tiles(SHOP["겉옷"].filter(x=>x[0].endsWith("· "+S.c)).map(x=>[...x,"겉옷"]),0,1)+`<button class="sub" data-to='{"v":"hue"}'>다른 색 보기</button>`],
+ look:()=>{const m=MATCH[S.b],near=!COLOR[S.b]||!m[1],nm=NAME[S.b],w=wear(S.t,S.b);
+   return [bot(`<h2>이 코디의 옷입니다</h2>${near?`<p>${nm} 대신 가까운 색 바지입니다.</p>`:""}`),tiles([...(S.t?[w.top]:[]),...m[0].map(i=>part("바지","바지",i)),...SHOES[S.s].map(i=>part("신발","신발",i)),w.out]),closet()+`<button class="sub" data-to='{"v":"shop"}'>다른 옷 보기</button>`]},
  list:()=>[bot(`<h2>${S.cat}, 누르면 열립니다</h2>`),tiles(SHOP[S.cat].map(x=>[...x,S.cat]))],
  news:()=>[bot(`<h2>${NEWS.ready?NEWS.title:"다음 이벤트 준비중"}</h2>${NEWS.ready?"":`<p>그동안 추운 날 입는 옷을 골랐습니다.</p>`}`),tiles(NEWS.items.map(([k,i])=>[...SHOP[k][i],k]))],
  faq:()=>[bot(`<h2>무엇이 궁금하세요?</h2>`),`<div class="opts two">${FAQ.map((f,i)=>btn(f[0],{v:"ans",i,from:S.from})).join("")}</div>`],
- ans:()=>[bot(`<h2>${FAQ[S.i][1]}</h2><p>${FAQ[S.i][2]}</p>`),`<div class="opts">${S.from&&S.from.v!=="start"?btn("보던 화면으로",S.from):btn("코디 받기",{v:"start"})}${btn("다른 질문",{v:"faq",from:S.from})}</div>`],
+ ans:()=>[bot(`<h2>${FAQ[S.i][1]}</h2>${FAQ[S.i][2].replace(/\. /g,".|").split("|").map(x=>`<p>${x}</p>`).join("")}`),`<div class="opts">${S.from&&S.from.v!=="start"?btn("보던 화면으로",S.from):btn("코디 받기",{v:"start"})}${btn("다른 질문",{v:"faq",from:S.from})}</div>`],
  ask:()=>[bot(`<h2>카톡으로 물어보세요</h2><p>지금 입는 옷 색만 적어 주세요.<br>예: 남색 니트, 검정 바지</p><p>오전 9시 ~ 밤 12시에 답해 드립니다.</p><a class="go kakao" href="${CHAT}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">카톡 상담 열기</a>`),`<div class="opts">${S.from&&S.from.v!=="start"?btn("보던 화면으로",S.from):btn("코디 받기",{v:"start"})}</div>`]
 };
-const tiles=(a,kd,hint)=>`<div class="items">${a.map(it=>{const [n,c]=it[0].split(" · ");return `<button class="item" data-item='${JSON.stringify(it)}'>${icon(kd||kind(it[3],n),DYE[(c||"").split(",")[0]]||"#a98f6c")}<span><b>${kd?c:n}</b><small>${kd||hint?it[2]:c||it[2]}</small></span></button>`}).join("")}</div>`;
-const more=()=>`<div class="opts two">${btn(S.need==="party"?"구두도 볼래요":"신발도 볼래요",{v:"list",cat:"신발"})}${btn("다른 상의 색",{v:"top",need:S.need})}</div>`;
+const tiles=(a,kd,hint)=>`<div class="items${a.length%2?" odd":""}">${a.map(it=>{const [n,c]=it[0].split(" · ");if(it[4])return `<button class="item" data-item='${JSON.stringify(it)}'>${icon(kind(it[3],n),DYE[(c||"").split(",")[0]]||"#a98f6c")}<span><small>${it[4]}</small><b class="k">${short(it)}</b></span></button>`;return `<button class="item" data-item='${JSON.stringify(it)}'>${icon(kd||kind(it[3],n),DYE[(c||"").split(",")[0]]||"#a98f6c")}<span><b>${kd?c:n}</b><small>${kd||hint?it[2]:c||it[2]}</small></span></button>`}).join("")}</div>`;
+const closet=()=>`<button class="closet" data-item='${JSON.stringify(["실버루키 옷장 · 직접 고른 옷 모음",SHOPALL,"","옷장"])}'>${icon("옷장","#ffffff")}실버루키 옷장 구경하기</button>`;
+/* 한 벌 칸 이름은 짧게 한 줄 */
+const short=it=>{const [n,c]=it[0].split(" · "),k=(c||"").split(",")[0];return it[3]==="바지"?(n==="청바지"?(k==="진청"?"진한 청바지":"연한 청바지"):/넉넉/.test(n)?"넉넉한 바지":k+" 바지"):it[3]==="니트"?k+" 니트":it[3]==="겉옷"?k+(/패딩/.test(n)?" 패딩":" 코트"):/^(스웨이드 )?로퍼$/.test(n)?k+" 로퍼":n};
+const set=(p,items)=>`<div class="set"><div class="pic"><img src="${pic(p)}" alt="${COLOR[S.top][0]} 상의와 ${pc(pants())}를 입은 모습"></div>${tiles(items)}</div>`;
+const shotOf=()=>S.top+"_"+pants()+"_"+(S.need==="party"?"d":"s");
+const more=()=>`<div class="opts two">${btn("다른 옷 보기",{v:"shop"})}${btn("다른 상의 색",{v:"top",need:S.need})}</div>`;
+function line(){document.querySelectorAll("#log h2,#log .bot p,#log .ask,#log small,#log .item b,#log .row span,#sheet h2,#sheet p").forEach(e=>{e.style.fontSize="";e.style.whiteSpace="nowrap";
+ const f=parseFloat(getComputedStyle(e).fontSize),w=e.clientWidth,n=e.scrollWidth;if(!w||n<=w)return;const s=Math.floor(f*w/n*9.9)/10;
+ let z=s;const min=(e.tagName==="H2"?19:e.className==="fee"?12:e.tagName==="P"?14.5:14);for(;z>=min;z-=.3){e.style.fontSize=z+"px";if(e.scrollWidth<=e.clientWidth)return}e.style.fontSize="";e.style.whiteSpace="normal"})}
+addEventListener("resize",line);document.fonts&&(document.fonts.ready.then(line),document.fonts.addEventListener("loadingdone",line));
 function draw(say){
- const [a,b]=V[S.v]();log.innerHTML=a+b;
+ log.innerHTML=V[S.v]().join("");line();
  $("main").scrollTop=0;$("bar").firstChild.style.width=({where:34,kind:67,goods:100,look:100,top:34,fit:67,have:100,buy:100}[S.v]||0)+"%";$("back").hidden=$("home").hidden=!hist.length;
 }
 const snap=x=>({S,hist,cur,...x}),push=x=>{try{history.pushState(snap(x),"");return true}catch(e){return false}};let kept=true;
@@ -282,7 +304,7 @@ const sheet=$("sheet");
 function ask(it){kept=push({item:it});show(it)}
 function show(it){const [n,c]=it[0].split(" · ");
  sheet.innerHTML=`<div class="card"><div class="what">${icon(kind(it[3],n),DYE[(c||"").split(",")[0]]||"#a98f6c")}<div><h2>${n}</h2><p>${c||it[2]}</p></div></div><p class="to">무신사에서 가격과 사이즈를 보세요.</p>${link(it,"무신사에서 보기")}${FEE}<button class="no">닫기</button></div>`;
- sheet.showModal()}
+ sheet.showModal();line()}
 sheet.addEventListener("click",e=>{if(e.target===sheet||e.target.closest(".no"))back()});
 sheet.addEventListener("cancel",e=>{e.preventDefault();back()});
 log.addEventListener("click",e=>{const i=e.target.closest("[data-item]");if(i)return ask(JSON.parse(i.dataset.item));const b=e.target.closest("[data-to]");if(b)go(JSON.parse(b.dataset.to),b.dataset.say)});
@@ -291,9 +313,9 @@ const origin=()=>["faq","ans","ask"].includes(S.v)?S.from:S;
 $("faq").onclick=()=>{if(S.v!=="faq")go({v:"faq",from:origin()},"궁금한 것")};
 $("ask").onclick=()=>{if(S.v!=="ask")go({v:"ask",from:origin()},"직접 물어보기")};
 addEventListener("popstate",e=>load(e.state));
-const from=new URLSearchParams(location.hash.slice(1)),fb=from.get("b"),fs=from.get("s"),fresh=!history.state;
+const from=new URLSearchParams(location.hash.slice(1)),fb=from.get("b"),fs=from.get("s"),ft=from.get("t"),fresh=!history.state;
 load(history.state);try{if(fresh)history.replaceState(snap(),"",location.pathname)}catch(e){}
-if(fresh&&MATCH[fb]&&SHOES[fs])go({v:"look",b:fb,s:fs});
+if(fresh&&MATCH[fb]&&SHOES[fs])go({v:"look",b:fb,s:fs,t:NAME[ft]||COLOR[ft]?ft:undefined});
 }
 </script>
 </body>
