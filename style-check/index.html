@@ -269,7 +269,7 @@ details[open]~.btn,details[open]~.row2{display:flex}
 .row2 .link{font-size:17px;font-weight:800;color:var(--ink);min-height:48px;text-underline-offset:4px}
 #startBtn~.link{font-size:17px;font-weight:800;color:var(--ink)}
 .ov{background:#141b2e}.ov img{border-radius:14px;max-height:calc(100dvh - 190px)}
-.ov p{background:#e3bd62;color:#1a1917;font-size:20px;font-weight:900;border-radius:12px;padding:10px 18px;letter-spacing:-.03em}
+.ov p{text-align:center;line-height:1.35;background:#e3bd62;color:#1a1917;font-size:20px;font-weight:900;border-radius:12px;padding:10px 18px;letter-spacing:-.03em}
 .ov .btn{min-height:54px;border:0;font-size:20px}
 /* ===== v18 ===== */
 .gbot canvas[data-k=bottom]{animation:glow2 1.6s ease-out .15s}
@@ -337,6 +337,25 @@ details[open]~.btn,details[open]~.row2{display:flex}
 <main id="view"></main>
 </div>
 <script src="lib/stylelab-rules.js"></script>
+<script>
+/* 앱 안 창(인스타 · 페북 · 네이버)에서 바깥 링크 열기. 카톡 안은 그대로 둠 */
+(()=>{const ua=navigator.userAgent,IN=!/KAKAOTALK/i.test(ua)&&/; wv\)|Instagram|FBAN|FBAV|NAVER\(inapp/i.test(ua),AND=/Android/i.test(ua);
+/* 앱으로 넘기고, 넘어갔으면 true */
+const jump=(to,ms)=>new Promise(r=>{let out=false;const y=()=>{out=true},v=()=>{if(document.hidden)out=true};
+ document.addEventListener("visibilitychange",v);addEventListener("blur",y);addEventListener("pagehide",y);location.href=to;
+ setTimeout(()=>{document.removeEventListener("visibilitychange",v);removeEventListener("blur",y);removeEventListener("pagehide",y);r(out||document.hidden)},ms||1800)});
+const chrome=u=>"intent://"+u.replace(/^https?:\/\//,"")+"#Intent;scheme=https;action=android.intent.action.VIEW;package=com.android.chrome;end";
+const kakao=id=>"intent://plusfriend/chat/"+id+"?fromtype=web#Intent;scheme=kakaoplus;package=com.kakao.talk;end";
+window.SRAPP={IN,AND,jump,chrome,kakao};
+if(!IN)return;let busy=false;
+addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[target="_blank"]');if(!a||!/^https?:/.test(a.href))return;
+ const u=new URL(a.href);
+ if(u.origin===location.origin){e.preventDefault();location.href=a.href;return}
+ if(!AND)return;
+ e.preventDefault();if(busy)return;busy=true;
+ const k=u.hostname==="pf.kakao.com"&&/^\/(_[A-Za-z0-9]+)\/chat/.exec(u.pathname);
+ jump(k?kakao(k[1]):chrome(a.href)).then(ok=>{busy=false;if(!ok)location.href=a.href})},true)})();
+</script>
 <script>
 /* =========================================================
    실버루키 스타일랩 · 아빠 코디 (v21 최종 · 2026-12-21 · 스타일 카드 가운데 맞춤 · 체형 안내 · 인물 그림 한 번에 교체 · 체형 이름 · 작은 글자 16px 이상)
@@ -707,12 +726,19 @@ async function share(f){if(!(navigator.canShare&&navigator.canShare({files:[f]})
 function openOut(){return new Promise(r=>{let out=false;const h=()=>{if(document.hidden)out=true};document.addEventListener("visibilitychange",h);
  const u=location.origin+location.pathname+"#r="+encodeURIComponent(JSON.stringify(packState()));location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(u);
  setTimeout(()=>{document.removeEventListener("visibilitychange",h);r(out||document.hidden)},2500)})}
+const backURL=()=>location.origin+location.pathname+"#r="+encodeURIComponent(JSON.stringify(packState()));
 async function save(){if(KT){if(await openOut())return;cardView(await cardFile(),true);return}
- const f=await cardFile();if(IOS&&!WV&&await share(f))return;cardView(f,WV)}
+ if(WV&&!IOS&&await SRAPP.jump(SRAPP.chrome(backURL())))return;   /* 인스타 등: 크롬으로 넘겨 거기서 저장 */
+ const f=await cardFile();if(IOS&&await share(f))return;
+ if(WV&&IOS&&await SRAPP.jump("x-safari-"+backURL()))return;
+ cardView(f,WV)}
+const dataURL=f=>new Promise((r,x)=>{const d=new FileReader();d.onload=()=>r(d.result);d.onerror=x;d.readAsDataURL(f)});
 function cardView(f,cap){const old=document.querySelector(".ov");if(old)old.remove();const url=URL.createObjectURL(f),o=document.createElement("div");o.className="ov";
- o.innerHTML=`<img src="${url}" alt="내 코디 이미지">${cap?"<p>화면을 캡처해 주세요</p>":IOS?'<button class="btn navy" data-z="s" style="max-width:320px">저장하기</button>':`<a class="btn navy" data-z="s" style="max-width:320px" href="${url}" download="${f.name}">저장하기</a>`}<button class="btn line" data-z="x" style="max-width:320px">닫기</button>`;
+ o.innerHTML=`<img src="${url}" alt="내 코디 이미지">${cap?'<p>메뉴 ⋮ 에서 브라우저로 열면<br>저장됩니다</p>':IOS?'<button class="btn navy" data-z="s" style="max-width:320px">저장하기</button>':`<a class="btn navy" data-z="s" style="max-width:320px" href="${url}" download="${f.name}">저장하기</a>`}<button class="btn line" data-z="x" style="max-width:320px">닫기</button>`;
  const s=o.querySelector("[data-z=s]");if(s)s.onclick=IOS?async()=>{if(!await share(f)){const p=document.createElement("p");p.textContent="그림을 길게 눌러 저장하세요";s.replaceWith(p)}}:()=>toast("갤러리에서 확인하세요");
- o.querySelector("[data-z=x]").onclick=()=>{o.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)};document.body.appendChild(o)}
+ /* 넘어가지 못했을 때: 메뉴로 열어도 이 코디가 그대로 나오게 주소에 담고, 꾹 눌러 저장도 되게 그림을 바꿔 둠 */
+ if(cap){history.replaceState(history.state,"",backURL());dataURL(f).then(d=>{o.querySelector("img").src=d}).catch(()=>{})}
+ o.querySelector("[data-z=x]").onclick=()=>{if(cap)history.replaceState(history.state,"",location.pathname);o.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)};document.body.appendChild(o)}
 function summary(){const st=stages(),w=WS();return `[실버루키 아빠 코디]\n지금: ${C[S.top][0]} 상의 + ${botN(S.bot)}\n완성: ${C[st.c.top][0]} ${pieceOf(w)} + ${botN(st.c.bot)} + ${SHOE[st.c.shoe][0]} (${(STY.find(s=>s[0]===w)||STY[4])[1]})\n밸런스 점수: ${sc(st.a)} → ${sc(st.c)} (${tier(st.c).label})\n체형: ${(BODY.find(b=>b[0]===S.body)||["","미선택"])[1]} · 흰머리: ${(HAIR.find(h=>h[0]===S.hair)||["","미선택"])[1]} · 자리: ${(USE.find(u=>u[0]===S.use)||["","미선택"])[1]}`}
 function copy(t){const ok=()=>toast("복사했어요 · 카톡 채팅에 붙여 넣으세요");
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb();
