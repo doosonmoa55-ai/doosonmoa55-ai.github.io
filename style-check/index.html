@@ -332,6 +332,15 @@ details[open]~.btn,details[open]~.row2{display:flex}
 .btip{flex:none;margin:-4px 0 0;font-size:17px;font-weight:800;line-height:1.4;text-align:center;background:var(--tint);color:var(--red);border-radius:12px;padding:7px 10px}
 .sw{white-space:nowrap;gap:5px;padding:4px 6px;justify-content:center;letter-spacing:-.03em}/*sw*/
 .op3 em,.sh em,.link{white-space:nowrap}/*nw*/
+/* v44 결과 한 화면 */
+.act2{flex:none;display:flex;gap:8px}.act2 .btn{flex:1;min-width:0;padding:0 4px;font-size:17.5px;letter-spacing:-.05em;white-space:nowrap;margin:0!important}.act2 .stp{width:27px;height:27px;font-size:17px;margin-right:5px}
+.rx{gap:2px;align-items:center}.rx .link{flex:1 1 auto;min-height:40px;padding:0 3px;font-size:16px;letter-spacing:-.04em}
+.rx details{flex:1 1 auto;background:none;border:0;padding:0!important}.rx details summary{min-height:40px;justify-content:center;font-weight:800;text-decoration:underline;text-underline-offset:4px;white-space:nowrap;letter-spacing:-.04em}
+.rx details[open] summary::before{content:"";position:fixed;inset:0;background:rgba(20,22,30,.6);z-index:44}
+.why{position:fixed;left:14px;right:14px;top:50%;transform:translateY(-50%);max-width:460px;margin:0 auto;max-height:calc(100dvh - 40px);z-index:45;background:#fff;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 12px 40px #0005}
+.why h3{margin:0;font-size:19px;font-weight:900;flex:none}.why ul{overflow-y:auto;min-height:0;margin:0!important}.why .btn{flex:none}
+main:has(.rx) .tri{min-height:0}main:has(.rx){padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+@media (max-height:660px){main:has(.rx){gap:7px}main:has(.rx) h1,main:has(.rx) .trio3{display:none}main:has(.rx) .tri{margin-top:3px}main:has(.rx) .score{padding:5px 8px 5px 12px}}
 /* v43 */.ov img{-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;pointer-events:auto}
 /* v42 */.opt3 .op3{padding-top:13px}.opt3 .op3 em{top:-17px;line-height:1.2}
 @media (max-height:660px){.pl{padding:4px 5px;border-width:2px;gap:4px}}
@@ -347,7 +356,7 @@ details[open]~.btn,details[open]~.row2{display:flex}
 <script src="lib/stylelab-rules.js"></script>
 <script>
 /* 앱 안 창(인스타 · 페북 · 네이버)에서 바깥 링크 열기. 카톡 안은 그대로 둠 */
-(()=>{const ua=navigator.userAgent,IN=!/KAKAOTALK/i.test(ua)&&/; wv\)|Instagram|FBAN|FBAV|NAVER\(inapp/i.test(ua),AND=/Android/i.test(ua);
+(()=>{const ua=navigator.userAgent,IN=!/KAKAOTALK/i.test(ua)&&/; wv\)|Instagram|Barcelona|FBAN|FBAV|NAVER\(inapp/i.test(ua),AND=/Android/i.test(ua);
 /* 앱으로 넘기고, 넘어갔으면 true */
 const jump=(to,ms)=>new Promise(r=>{let out=false;const y=()=>{out=true},v=()=>{if(document.hidden)out=true};
  document.addEventListener("visibilitychange",v);addEventListener("blur",y);addEventListener("pagehide",y);location.href=to;
@@ -399,10 +408,10 @@ const HAIR=[["h10","거의 없음",.1],["h30","조금",.3],["h50","절반",.5],[
 const SHOE={wh:["흰 스니커즈","#f2f2ef","sneaker","화이트"],br:["진갈색 로퍼","#4a2e1f","dress","다크브라운"],bk:["검정 로퍼","#1e1e1f","dress","블랙"],sb:["갈색 스니커즈","#6b4a30","sneaker","브라운"],kb:["검정 스니커즈","#1e1e1f","sneaker","블랙"]};
 const USE=[["DT","데이트","#e9c9c9"],["FR","모임","#d9d3e6"],["WK","출근","#cfd8e3"],["IN","집 근처","#e6dcc9"],["OUT","야외","#cfe0cc"],["TR","여행","#cde0e6"]];
 const shoeOf=st=>S.use?(["DT","FR","WK"].includes(S.use)?"br":"wh"):(st==="S01"||st==="S04"||st==="S03"?"br":"wh");
-const IMG_LAYER={S01:{dir:"img/layers/",body:"LY_S01_body.png",top:"LY_S01_top.png",bottom:"LY_S01_bottom.png",shoes:"LY_S01_shoes.png",hair:"LY_S01_hair50.png",
- dye:{top:"MASK_S01_top_dye.png",bottom:"MASK_S01_bottom_dye.png",shoes:"MASK_S01_shoes_dye.png"},
- hairs:{h10:"LY_S01_h10.png",h30:"LY_S01_h30.png",h50:"LY_S01_hair50.png",h90:"LY_S01_h90.png"},
- sneaker:{shoes:"LY_S01_sneaker.png",dye:"MASK_S01_sneaker_dye.png",bottom:"LY_S01_bottom_clean.png"}}};
+const IMG_LAYER={S01:{dir:"img/layers/",body:"LY_S01_body.webp",top:"LY_S01_top.webp",bottom:"LY_S01_bottom.webp",shoes:"LY_S01_shoes.webp",hair:"LY_S01_hair50.webp",
+ dye:{top:"MASK_S01_top_dye.webp",bottom:"MASK_S01_bottom_dye.webp",shoes:"MASK_S01_shoes_dye.webp"},
+ hairs:{h10:"LY_S01_h10.webp",h30:"LY_S01_h30.webp",h50:"LY_S01_hair50.webp",h90:"LY_S01_h90.webp"},
+ sneaker:{shoes:"LY_S01_sneaker.webp",dye:"MASK_S01_sneaker_dye.webp",bottom:"LY_S01_bottom.webp"}}};
 /* 레이어 순서(아래 → 위)를 데이터 하나로 — 화면 그림과 저장 이미지가 같은 순서를 씀.
    방식 참고: HumanForge Forge2D 레이어 순서표(MIT, Copyright (c) 2026 humanforge contributors) · 코드는 옮기지 않음.
    GPTD 자산이 오면 inner · outer · muffler · armsFront 를 이 배열에 끼워 넣기만 하면 됨 */
@@ -661,14 +670,13 @@ const R={
   <div class="score v18"><div class="s1"><small>${moved(st)||"밸런스 점수"}</small>${d?`${a} → ${c}점 <b class="${d<0?"dn":""}">${d>0?"+":"−"}${Math.abs(d)}</b>`:`${c}점`}</div><span class="bdg">${tier(o).label.replace(/ 조합$/,"")}</span></div>
   ${up?`<button class="btn upbt" data-up="${up.key}"><i style="background:${up.hex}"></i><span>${josa(up.part,"을","를")} ${josa(up.name,"으로","로")} 바꿔보기</span><b>+${up.score-c}점</b></button>`:""}
   ${trio(o,"edit")}
-  <button class="btn navy" data-act="save"><b class="stp">1</b>${LU.save} 이미지 저장</button>
-  <a class="btn kakao" href="${LINKS.kakao}" target="_blank" rel="noopener"><b class="stp">2</b>${LU.kk} 카톡에 올리기</a>
-  <a class="btn" style="background:var(--navy);color:#fff" href="../style-pick/#t=${o.top}&b=${o.bot}&s=${o.shoe}&w=${WS()}" target="_blank" rel="noopener">이 코디 옷 보기 ${LU.go}</a>
-  <details><summary>${LU.tip} 왜 이 점수인가요?</summary><ul>${moved(st)?`<li>달라진 점수: ${moved(st)}</li>`:""}<li>실버루키가 정한 스타일 기준이에요. 정답이 아니라 참고 점수예요.</li><li>${tier(o).desc}</li>${L.map(x=>`<li>${x}</li>`).join("")}<li>${whyFor(o.top,o.bot)}</li>${hd>0||(!hd&&HW()&&SRRules.COLOR_PROFILE[q.top].L<=40)?"<li>짙은 상의가 흰머리와 또렷하게 대비돼요</li>":hd<0?"<li>흰머리엔 짙은 상의가 더 또렷해요. 밝은 상의엔 어두운 겉옷을 걸쳐 보세요</li>":""}
+  <div class="act2"><button class="btn navy" data-act="save"><b class="stp">1</b>이미지 저장</button>
+  <a class="btn kakao" href="${LINKS.kakao}" target="_blank" rel="noopener"><b class="stp">2</b>카톡에 올리기</a></div>
+  <a class="btn go1" style="background:var(--navy);color:#fff" href="../style-pick/#t=${o.top}&b=${o.bot}&s=${o.shoe}&w=${WS()}" target="_blank" rel="noopener">이 코디 옷 보기 ${LU.go}</a>
+  <div class="row2 rx"><details><summary>왜 이 점수?</summary><div class="why"><h3>왜 이 점수인가요?</h3><ul>${moved(st)?`<li>달라진 점수: ${moved(st)}</li>`:""}<li>실버루키가 정한 스타일 기준이에요. 정답이 아니라 참고 점수예요.</li><li>${tier(o).desc}</li>${L.map(x=>`<li>${x}</li>`).join("")}<li>${whyFor(o.top,o.bot)}</li>${hd>0||(!hd&&HW()&&SRRules.COLOR_PROFILE[q.top].L<=40)?"<li>짙은 상의가 흰머리와 또렷하게 대비돼요</li>":hd<0?"<li>흰머리엔 짙은 상의가 더 또렷해요. 밝은 상의엔 어두운 겉옷을 걸쳐 보세요</li>":""}
    <li>위아래 밝기 ${p.light}/30 · 색 계열 ${p.family}/20 · 바지와 신발 ${p.shoe}/35 · 전체 균형 ${p.balance}/15${p.classic?` · 정석 조합 +${p.classic}`:""} (100점까지)${hd?` · 흰머리 대비 ${hd>0?"+":"−"}${Math.abs(hd)}`:""}${cut>0?` · 덜 맞는 신발 −${cut}`:""}${wearCut()?` · 장소 −${wearCut()}`:""}</li>
    <li>${o.bot==="dn"?"청바지는 「컬러 추천」의 추천 색을 따르고, 점수는 실버루키가 정한 기준이에요.":hd?"색은 「컬러 체크」와 같은 계산법에 흰머리 대비를 더했어요.":"색은 「컬러 체크」와 같은 계산법이에요."} 옷 색 조합 점수이고 외모 · 나이 · 체형 평가가 아니에요.</li>
-   ${S.use?`<li>${USE.find(x=>x[0]===S.use)[1]}엔 ${dressy()?"로퍼":"스니커즈"}: 장소와 안 맞는 신발은 12점 빼요</li>${wearCut()?`<li>${STY.find(x=>x[0]===WS())[1]} 옷차림은 ${USE.find(x=>x[0]===FITS[WS()][0])[1]}에 가장 잘 맞아서 여기선 ${wearCut()}점 뺐어요</li>`:""}`:""}${bd.length?`<li>받은 배지: ${bd.join(" · ")}</li>`:""}${S.body?`<li>체형 팁: ${BODY_TIP[S.body]}</li>`:""}</ul></details>
-  <div class="row2"><button class="link" data-act="edit">다른 색</button><button class="link" data-act="copy">내용 복사</button><button class="link" data-act="restart">처음부터 다시</button></div>`},
+   ${S.use?`<li>${USE.find(x=>x[0]===S.use)[1]}엔 ${dressy()?"로퍼":"스니커즈"}: 장소와 안 맞는 신발은 12점 빼요</li>${wearCut()?`<li>${STY.find(x=>x[0]===WS())[1]} 옷차림은 ${USE.find(x=>x[0]===FITS[WS()][0])[1]}에 가장 잘 맞아서 여기선 ${wearCut()}점 뺐어요</li>`:""}`:""}${bd.length?`<li>받은 배지: ${bd.join(" · ")}</li>`:""}${S.body?`<li>체형 팁: ${BODY_TIP[S.body]}</li>`:""}</ul><button class="btn navy" onclick="this.closest('details').open=false">닫기</button></div></details><button class="link" data-act="edit">다른 색</button><button class="link" data-act="copy">내용 복사</button><button class="link" data-act="restart">처음부터</button></div>`},
  edit:()=>{const st=stages(),c=st.c,tops=[...new Set([S.top,...SRRules.TOP_OPTIONS.map(n=>CK[n])])],bots=[...new Set([...BOTS,c.bot,"cr","wh"])].slice(0,10);
   return `${H(0,"색을 눌러 바꿔 보세요")}
   <div class="one"><div class="figbox" id="efig"><div class="fx">${figHTML(c)}</div>${MAG}</div>
@@ -745,7 +753,7 @@ async function makeCard(){const c=document.createElement("canvas");c.width=1080;
  g.fillStyle="#1f2a44";g.fillRect(0,1262,1080,88);g.fillStyle="#fff";g.font="800 32px "+F;g.fillText("doosonmoa55-ai.github.io",1030,1318);
  g.textAlign="left";g.fillStyle="#e3bd62";g.font="900 40px "+F;g.fillText("실버루키 스타일랩",50,1321);
  return c}
-const UA=navigator.userAgent,KT=/KAKAOTALK/i.test(UA),IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),WV=!KT&&/; wv\)|Instagram|FBAN|FBAV|NAVER\(inapp/i.test(UA);
+const UA=navigator.userAgent,KT=/KAKAOTALK/i.test(UA),IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),WV=!KT&&/; wv\)|Instagram|Barcelona|FBAN|FBAV|NAVER\(inapp/i.test(UA);
 const cardFile=async()=>{const c=await makeCard();const b=await new Promise(r=>c.toBlob(r,"image/jpeg",.92));if(!b)throw new Error("card");return new File([b],"아빠코디.jpg",{type:"image/jpeg"})};
 async function share(f){if(!(navigator.canShare&&navigator.canShare({files:[f]})))return false;try{await navigator.share({files:[f],title:"내가 완성한 오늘의 코디"});return true}catch(e){return !!(e&&e.name==="AbortError")}}
 /* 카톡 안에서는 그림 저장이 막힘 → 휴대폰 인터넷 앱으로 넘김. 열렸으면 true */
