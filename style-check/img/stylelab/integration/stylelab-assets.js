@@ -1,8 +1,8 @@
 const SR_ASSET_BASE = new URL("../", import.meta.url).href;
 
 export const SR_ASSETS = Object.freeze({
-  baseIdle: `${SR_ASSET_BASE}BASE_01_idle.png`,
-  baseLetsGo: `${SR_ASSET_BASE}BASE_02_letsgo.png`,
+  baseIdle: `${SR_ASSET_BASE}BASE_01_idle.webp`,
+  baseLetsGo: `${SR_ASSET_BASE}BASE_02_letsgo.webp`,
   icons: {
     top: `${SR_ASSET_BASE}icons/ICON_top.svg`,
     bottom: `${SR_ASSET_BASE}icons/ICON_bottom.svg`,
