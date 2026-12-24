@@ -68,7 +68,7 @@ const CLASSIC_COMBOS = {
   "브라운|그레이|다크브라운":8,"올리브그린|베이지|브라운":9,"올리브그린|크림|브라운":9,
   "올리브그린|블랙|블랙":8,
   "네이비|화이트|브라운":10,"네이비|화이트|다크브라운":10,"네이비|크림|카멜":8,
-  "네이비|버건디|다크브라운":8,"네이비|버건디|블랙":8,"네이비|카키|브라운":9,
+  "네이비|버건디|다크브라운":8,"네이비|버건디|블랙":8,"버건디|네이비|다크브라운":8,"버건디|네이비|블랙":8,"네이비|카키|브라운":9,
   "스카이블루|네이비|브라운":9,"차콜|베이지|다크브라운":9,
   "네이비|크림|그레이":9,"네이비|베이지|그레이":9,"차콜|그레이|그레이":8,
   "블랙|그레이|그레이":8,"화이트|그레이|그레이":9,"스카이블루|화이트|그레이":8,
@@ -81,7 +81,7 @@ const DRESS_SHOES = ["블랙","다크브라운","브라운","카멜","버건디"
 const SNEAKER_SHOES = ["화이트","베이지","그레이","브라운","네이비","블랙","블루","레드","옐로우"];
 const POINT_SHOES = ["블루","레드","옐로우","버건디","카멜"];
 const CALM_BOTTOMS = ["그레이","차콜","네이비","블랙","화이트","크림","베이지"];
-function computeScore(top, bottom, shoeColor, shoeType){
+function baseScore(top, bottom, shoeColor, shoeType){
   const p1 = COLOR_PROFILE[top], p2 = COLOR_PROFILE[bottom];
   if(!p1||!p2) return 0;
   const s1 = topBottomScore(Math.abs(p1.L - p2.L));
@@ -90,6 +90,16 @@ function computeScore(top, bottom, shoeColor, shoeType){
   const overall = Math.round(15 * ((s1/30)+(s2/20)+(s3/35)) / 3);
   const bonus = CLASSIC_COMBOS[top+"|"+bottom+"|"+shoeColor] || 0;
   return Math.max(0, Math.min(100, s1+s2+s3+overall+bonus));
+}
+/* 신발 차이 크게: 같은 종류(로퍼 · 스니커즈)에서 1등은 하나만, 다음 신발은 8점 이상 아래로. 점수가 같으면 앞에 적은 색이 1등 */
+const DARK_PANTS = ["블랙","차콜","그레이"];
+function shoeRef(bottom, type){ return type === "sneaker" ? ["화이트","브라운","블랙"] : DARK_PANTS.includes(bottom) ? ["블랙","다크브라운"] : ["다크브라운","블랙"]; }
+function computeScore(top, bottom, shoeColor, shoeType){
+  const b = baseScore(top, bottom, shoeColor, shoeType);
+  const L = shoeRef(bottom, shoeType).map(c => [c, baseScore(top, bottom, c, shoeType)]).sort((x,y) => y[1]-x[1]);
+  const m = L[0][1]; let v = m;
+  for(let i=0;i<L.length;i++){ if(i) v = Math.min(L[i][1], v-8); if(L[i][0] === shoeColor) return Math.max(30, Math.min(L[i][1], v)); }
+  return Math.max(30, Math.min(b, m-8));
 }
 function tierInfo(total){
   if(total>=90) return {label:"아주 자연스러운 조합", pool:"great", desc:"밝기와 색 계열이 자연스럽게 이어집니다."};
@@ -127,5 +137,5 @@ function adviseTop(s,skip,light){const cur=computeScore(s.top,s.bottom,s.shoecol
    const sc=computeScore(v,s.bottom,s.shoecolor,s.shoetype);if(sc>cur+6&&(!best||sc>best.score))best={field:"top",label:"상의",value:v,score:sc}});return best}
 function parts(t,b,c,k){const p=COLOR_PROFILE[t],q=COLOR_PROFILE[b],a=topBottomScore(Math.abs(p.L-q.L)),f=familyHarmony(p.family,q.family),s=pantsShoeScore(b,c,k);
   return {light:a,family:f,shoe:s,balance:Math.round(15*((a/30)+(f/20)+(s/35))/3),classic:CLASSIC_COMBOS[t+"|"+b+"|"+c]||0}}
-return {computeScore,tierInfo,suggestion,advise,adviseTop,parts,COLOR_PROFILE,TOP_OPTIONS,BOTTOM_OPTIONS,DRESS_SHOES,SNEAKER_SHOES}
+return {computeScore,baseScore,tierInfo,suggestion,advise,adviseTop,parts,COLOR_PROFILE,TOP_OPTIONS,BOTTOM_OPTIONS,DRESS_SHOES,SNEAKER_SHOES}
 })();
