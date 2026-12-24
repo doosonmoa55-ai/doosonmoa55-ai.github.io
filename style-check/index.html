@@ -268,7 +268,7 @@ details[open]~.btn,details[open]~.row2{display:flex}
 .trio.r .dt{font-size:16px;line-height:1.25;letter-spacing:-.04em;min-height:58px;gap:7px;flex:1 1 0}.trio.r .dt i{width:22px;height:22px}
 .row2 .link{font-size:17px;font-weight:800;color:var(--ink);min-height:48px;text-underline-offset:4px}
 #startBtn~.link{font-size:17px;font-weight:800;color:var(--ink)}
-.ov{background:#141b2e}.ov img{border-radius:14px;max-height:calc(100dvh - 190px)}
+.ov{background:#141b2e}.ov img{border-radius:14px;min-height:0;flex:0 1 auto;max-height:calc(100dvh - 250px)}.ov .btn,.ov p{flex:none}
 .ov p{text-align:center;line-height:1.35;background:#e3bd62;color:#1a1917;font-size:20px;font-weight:900;border-radius:12px;padding:10px 18px;letter-spacing:-.03em}
 .ov .btn{min-height:54px;border:0;font-size:20px}
 /* ===== v18 ===== */
@@ -310,7 +310,12 @@ details[open]~.btn,details[open]~.row2{display:flex}
 .trio3 .pt{padding:5px 1px}.pt small{gap:3px;letter-spacing:-.07em}.pt i{width:15px;height:15px}
 .op3 em,.sh em{top:-15px}
 .sh{font-size:16px;letter-spacing:-.07em}
-.pal5.ps small{letter-spacing:-.06em}
+.pal5.ps button{height:auto;min-height:82px;padding:3px 0;overflow:hidden}.pal5.ps small{letter-spacing:-.07em;white-space:nowrap;font-size:clamp(13px,3.7vw,16px);max-width:100%}
+.pl .pn{margin-left:auto;font-size:17px;font-weight:900;background:#efe9df;color:var(--ink);border-radius:8px;padding:1px 7px}.pl.on .pn{background:var(--gold)}.pl span{white-space:nowrap}
+/* v39 짧은 화면: 카톡 · 인스타 안에서는 화면 높이가 480~650 */
+@media (max-height:660px){.scene .sfig{left:34%;top:2%;bottom:2%}.scene .slab{right:auto;top:10px;bottom:auto;width:42%;flex-direction:column;align-items:flex-start;gap:5px;white-space:normal;word-break:keep-all;line-height:1.3;padding:8px 11px}.scene .slab b{margin-left:0}
+.places{grid-template-columns:repeat(3,1fr);gap:7px}.pl{min-height:46px;padding:4px 7px;gap:3px;justify-content:space-between;font-size:16px;letter-spacing:-.05em}.pl .pi{display:none}.pl .pn{margin-left:0;font-size:16px;padding:1px 5px;letter-spacing:-.03em}}
+@media (max-height:560px){header{height:46px}main{gap:8px;padding-top:0}h1{font-size:22px}.btn{min-height:48px}main>.btn.navy{margin-top:2px}.parts{gap:7px;justify-content:flex-start}.part{padding:6px 4px;gap:2px;flex:1 1 0;min-height:0}.part img{display:none}.part i{width:20px;height:20px}.ccard{min-height:132px}.sw{min-height:38px}.scene .mag{width:38px;height:38px}}
 @media (max-width:374px){.pt small{letter-spacing:-.1em}.pt i{width:13px;height:13px}.th span{letter-spacing:-.09em}}
 
 /* v21 최종: 스타일 카드 — 고른 카드가 정확히 가운데 · 양옆 여백 자동 · 다음 카드 25px 노출 */
@@ -327,6 +332,9 @@ details[open]~.btn,details[open]~.row2{display:flex}
 .btip{flex:none;margin:-4px 0 0;font-size:17px;font-weight:800;line-height:1.4;text-align:center;background:var(--tint);color:var(--red);border-radius:12px;padding:7px 10px}
 .sw{white-space:nowrap;gap:5px;padding:4px 6px;justify-content:center;letter-spacing:-.03em}/*sw*/
 .op3 em,.sh em,.link{white-space:nowrap}/*nw*/
+/* v43 */.ov img{-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;pointer-events:auto}
+/* v42 */.opt3 .op3{padding-top:13px}.opt3 .op3 em{top:-17px;line-height:1.2}
+@media (max-height:660px){.pl{padding:4px 5px;border-width:2px;gap:4px}}
 .sw i{width:24px;height:24px}
 .btip small{display:block;font-size:16px;font-weight:700;color:var(--ink)}
 .ov a.btn{text-decoration:none}
@@ -388,7 +396,7 @@ const BODY=[["slim","슬림"],["straight","보통"],["belly","배 볼록"],["sho
 const BODY_TIP={slim:"상의는 몸에 붙지 않게, 겹쳐 입으면 좋아요.",straight:"어깨가 맞는 정핏이 가장 단정해요.",belly:"상의는 엉덩이를 살짝 덮는 길이로.",shoulder:"바지는 너무 좁지 않은 일자로.",lower:"밝은 색은 위에, 바지는 어두운 일자로.",large:"위아래 색의 밝기를 비슷하게 맞춰 보세요."};
 const HAIR=[["h10","거의 없음",.1],["h30","조금",.3],["h50","절반",.5],["h90","대부분",.9]];
 /* [이름, 색, 종류, 컬러 체크 이름] · 갈색 구두 그림 색(#4a2e1f)은 컬러 체크의 다크브라운(#4a2f20) */
-const SHOE={wh:["흰 운동화","#f2f2ef","sneaker","화이트"],br:["진갈색 구두","#4a2e1f","dress","다크브라운"],bk:["검정 구두","#1e1e1f","dress","블랙"],sb:["갈색 운동화","#6b4a30","sneaker","브라운"],kb:["검정 운동화","#1e1e1f","sneaker","블랙"]};
+const SHOE={wh:["흰 스니커즈","#f2f2ef","sneaker","화이트"],br:["진갈색 로퍼","#4a2e1f","dress","다크브라운"],bk:["검정 로퍼","#1e1e1f","dress","블랙"],sb:["갈색 스니커즈","#6b4a30","sneaker","브라운"],kb:["검정 스니커즈","#1e1e1f","sneaker","블랙"]};
 const USE=[["DT","데이트","#e9c9c9"],["FR","모임","#d9d3e6"],["WK","출근","#cfd8e3"],["IN","집 근처","#e6dcc9"],["OUT","야외","#cfe0cc"],["TR","여행","#cde0e6"]];
 const shoeOf=st=>S.use?(["DT","FR","WK"].includes(S.use)?"br":"wh"):(st==="S01"||st==="S04"||st==="S03"?"br":"wh");
 const IMG_LAYER={S01:{dir:"img/layers/",body:"LY_S01_body.png",top:"LY_S01_top.png",bottom:"LY_S01_bottom.png",shoes:"LY_S01_shoes.png",hair:"LY_S01_hair50.png",
@@ -524,28 +532,45 @@ function sceneHTML(k){const u=USE.find(x=>x[0]===k),o={top:S.top||"gy",bot:S.bot
 const CT={bk:"블랙",nv:"네이비",gy:"그레이",wh:"화이트",be:"베이지",br:"브라운",dn:"청바지",sk:"스카이블루",bu:"버건디",cm:"카멜",ol:"올리브그린",ch:"차콜",cr:"크림",kh:"카키"};
 const CK=Object.fromEntries(Object.entries(CT).map(([k,v])=>[v,k]));
 const Q=o=>({top:CT[o.top],bottom:CT[o.bot],shoecolor:SHOE[o.shoe][3],shoetype:SHOE[o.shoe][2]});
-const sc=o=>{const q=Q(o);return SRRules.computeScore(q.top,q.bottom,q.shoecolor,q.shoetype)};
+/* 흰머리 대비(v42 · 대표 경험 기준): 흰머리가 많을수록 짙은 상의에 더하고 밝은 상의에서 뺌. 신발 차이가 줄지 않게 100점을 넘는 만큼은 더하지 않음. 컬러 체크 계산식은 그대로 */
+const HW=()=>{const r=hairR();return r>=.9?1:r>=.5?.7:r>=.3?.35:0};
+function hairAdj(o){const w=HW(),P=SRRules.COLOR_PROFILE,t=CT[o.top],b=CT[o.bot];if(!w||!P[t]||!P[b])return 0;const L=P[t].L;
+ let d=L<=40?10:t==="스카이블루"?-2:L<=60&&t!=="그레이"?-4:L<=60?-8:L<=80?-10:-12;if(L>=55&&P[b].L>=55)d-=6;d=Math.round(d*w);
+ if(d>0){const m=Math.max(...Object.keys(SHOE).map(k=>{const q=Q(Object.assign({},o,{shoe:k}));return SRRules.computeScore(q.top,q.bottom,q.shoecolor,q.shoetype)}));d=Math.max(0,Math.min(d,100-m))}return d}
+const sc=o=>{const q=Q(o);const n=SRRules.computeScore(q.top,q.bottom,q.shoecolor,q.shoetype);return Math.max(20,n+hairAdj(o)-placeCut(o,n)-wearCut())};
+/* 옷차림과 장소(v37 · 실버루키 스타일 기준): 옷차림마다 잘 맞는 장소 순서. 첫 자리는 그대로, 뒤로 갈수록 뺌. 색 점수는 컬러 체크 그대로 */
+const FITS={S01:["DT","WK","FR","TR","IN","OUT"],S02:["WK","DT","FR","TR","IN","OUT"],S03:["OUT","TR","IN","DT","FR","WK"],S04:["FR","WK","DT","TR","OUT","IN"],S05:["IN","TR","OUT","DT","FR","WK"],S06:["IN","OUT","TR","DT","FR","WK"]},FCUT=[0,1,4,5,7,11];
+const wearCut=()=>S.use?FCUT[(FITS[WS()]||FITS.S05).indexOf(S.use)]:0;
+const scAt=u=>{const k=S.use;S.use=u;const n=sc({top:S.top||"gy",bot:S.bot||"nv",shoe:shoeOf(WS())});S.use=k;return n};
+/* 장소와 안 맞는 신발 종류는 12점 뺌(바닥 30점): 데이트 · 모임 · 출근 = 로퍼, 집 근처 · 야외 · 여행 = 스니커즈 */
+function placeCut(o,n){return S.use&&dressy()===(SHOE[o.shoe][2]==="sneaker")?Math.min(12,Math.max(0,n-30)):0}
 const tier=o=>SRRules.tierInfo(sc(o));
 const lum=h=>{const v=[1,3,5].map(i=>parseInt(C[h][1].substr(i,2),16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]};
 const botN=b=>b==="dn"?"청바지":C[b][0]+" 바지";
 function whyFor(t,bot){const d=Math.abs(lum(t)-lum(bot)),up=lum(t)>lum(bot);
- return d>=.3?(up?"밝은 상의가 어두운 바지와 선명하게 구분돼요":"어두운 상의가 밝은 바지와 또렷하게 구분돼요"):d>=.08?"위아래가 은은하게 구분돼 단정해 보여요":"위아래 톤이 비슷해 차분해 보여요"}
+ return d>=.3?(up?"상의가 바지보다 밝아 선명하게 구분돼요":"상의가 바지보다 어두워 또렷하게 구분돼요"):d>=.08?"위아래가 은은하게 구분돼 단정해 보여요":"위아래 톤이 비슷해 차분해 보여요"}
 function hairR(){return (HAIR.find(h=>h[0]===S.hair)||HAIR[1])[2]}
 const WS=()=>S.want||"S05";
+const moved=st=>{const a=sc(st.a),b=sc(Object.assign({},st.b,{shoe:st.a.shoe})),c=sc(st.c),g=n=>(n>0?"+":n<0?"−":"±")+Math.abs(n),w=[st.a.top!==st.c.top?"상의":"",st.a.bot!==st.c.bot?"바지":""].filter(Boolean).join(" · "),L=[];
+ if(w)L.push(w+" "+g(b-a));if(st.a.shoe!==st.c.shoe)L.push("신발 "+g(c-b));return L.join(" · ")};
 /* 추천 하나 → 화면용 */
 const ADV=(x,kind)=>{if(!x)return null;const shoe=x.field==="shoecolor",k=shoe?Object.keys(SHOE).find(k=>SHOE[k][3]===x.value&&(!kind||SHOE[k][2]===kind)):CK[x.value];if(!k)return null;
  return {f:x.field==="top"?"top":shoe?"shoe":"bot",k,key:x.field+":"+k,score:x.score,part:x.field==="top"?"상의":shoe?"신발":"바지",name:shoe?SHOE[k][0]:C[k][0],hex:shoe?SHOE[k][1]:C[k][1]}};
-const advise=o=>ADV(SRRules.advise(Q(o)),SHOE[o.shoe][2]);
+const own=(o,x)=>{if(x)x.score=sc(apply(o,x));return x};
+const JT=["화이트","네이비","베이지","그레이","올리브그린"];
+function hairBest(o,f,skip){const cur=sc(o),k0=f==="top"?o.top:o.bot,L=(f==="top"?(o.bot==="dn"?JT:SRRules.TOP_OPTIONS):SRRules.BOTTOM_OPTIONS).map(v=>ADV({field:f,value:v})).filter(x=>x&&x.k!==k0&&x.k!==skip).map(x=>own(o,x)).filter(x=>x.score>cur+6);
+ return L.length?L.reduce((a,b)=>b.score>a.score?b:a):null}
+const advise=o=>HW()?[hairBest(o,"top"),hairBest(o,"bottom")].filter(Boolean).sort((x,y)=>y.score-x.score)[0]||null:own(o,ADV(SRRules.advise(Q(o)),SHOE[o.shoe][2]));
 const apply=(o,p)=>Object.assign({},o,p?{[p.f]:p.k}:null);
 /* 후보: ① 컬러 체크 추천 그대로 ② 상의만 바꾸는 다른 색(흰머리 절반 이상이면 밝은 색 · 차분한 색을 나란히 — V10-H02 취지) */
-function options(a){const p=advise(a);if(!p)return [];const q=Q(a),L=v=>SRRules.COLOR_PROFILE[v].L>=60;
- const s=ADV(SRRules.adviseTop(q,p.f==="top"?CT[p.k]:null,p.f==="top"&&hairR()>=.5?!L(CT[p.k]):null));return s?[p,s]:[p]}
+function options(a){const p=advise(a);if(!p)return [];if(HW()){const s=hairBest(a,"top",p.f==="top"?p.k:null);return s?[p,s]:[p]}const q=Q(a),L=v=>SRRules.COLOR_PROFILE[v].L>=60;
+ const s=own(a,ADV(SRRules.adviseTop(q,p.f==="top"?CT[p.k]:null,p.f==="top"&&hairR()>=.5?!L(CT[p.k]):null)));return s?[p,s]:[p]}
 function bestShoe(o){const L=shoeRec().map(k=>[k,sc(Object.assign({},o,{shoe:k}))]),m=Math.max(...L.map(x=>x[1]));return sc(o)>=m?o.shoe:L.find(x=>x[1]===m)[0]}
-function stages(){const a={top:S.top,bot:S.bot,shoe:S.sh||shoeOf(WS()),pt:null},O=options(a),aS=sc(a);
- const def=O[0]&&aS<80?O[0].key:"keep",pick=S.pick==="keep"||O.some(x=>x.key===S.pick)?S.pick:def,opt=O.find(x=>x.key===pick)||null,b=apply(a,opt);
+function stages(){const a={top:S.top,bot:S.bot,shoe:S.sh||shoeOf(WS()),pt:null},O=options(a),aS=sc(a),aB=sc(Object.assign({},a,{shoe:bestShoe(a)}))+wearCut();
+ const def=O[0]&&aB<(hairAdj(a)<0?90:80)?O[0].key:"keep",pick=S.pick==="keep"||O.some(x=>x.key===S.pick)?S.pick:def,opt=O.find(x=>x.key===pick)||null,b=apply(a,opt);
  if(S.rt)b.top=S.rt;if(S.rb)b.bot=S.rb;
  const c=Object.assign({},b);c.shoe=S.rs||bestShoe(c);
- return {a,b,c,O,pick,opt}}
+ return {a,b,c,O,pick,opt,aB}}
 function badges(st){const a=sc(st.a),c=sc(st.c),out=[];if(c<a)return out;
  if(st.opt&&S.pick===st.opt.key&&c>a)out.push("중년의 파워");
  if(st.c.top===S.top&&st.c.bot===S.bot)out.push("기존 옷을 잘 활용하셨습니다");
@@ -564,7 +589,7 @@ function learned(st){const c=st.c,d=Math.abs(lum(c.top)-lum(c.bot)),lt=LIGHT.inc
 
 /* ---------- v19: 장소 → 신발 종류 · 배경 · 점수 / 세 칸을 눌러 바로 바꾸기 ----------
    대표 지시(2026-12-21): 「장소에따라 변경되는게 없어」 「하단 3개 색상이 뭘 의미하는지」 「변경이나 추천으로 클릭시 변경되는 구조」
-   장소가 정하는 것 = 신발 종류(구두/운동화)와 배경뿐. 점수 계산은 컬러 체크 그대로(장소로 점수를 더하거나 빼지 않음) */
+   장소가 정하는 것 = 신발 종류(로퍼/스니커즈)와 배경. 색 점수는 컬러 체크와 같고, 장소와 안 맞는 신발 종류만 12점 뺌(v39) */
 const dressy=()=>["DT","FR","WK"].includes(S.use);
 const shoeList=()=>!S.use?["wh","br","bk"]:dressy()?["br","bk","wh"]:["wh","sb","kb"];
 const shoeRec=()=>!S.use?shoeList():dressy()?["br","bk"]:["wh","sb","kb"];
@@ -579,7 +604,8 @@ const tags=s=>s.split(" · ").map(x=>`<i>${x}</i>`).join("");
 const two=s=>s.replace(/ ([^ ]+)$/,"<br>$1");
 const dot=(h,l)=>`<span class="dt"><i style="background:${h}"></i>${l}</span>`;
 /* 제목은 언제나 한 줄: 칸보다 길면 글자를 줄임(휴대폰 글꼴이 달라도 안 잘림) */
-function fitTitle(){const h=document.querySelector("#view h1");if(!h)return;h.style.fontSize="";let f=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>h.clientWidth&&f>15){f-=1;h.style.fontSize=f+"px"}}
+function fitTitle(){document.querySelectorAll("#view .pal5.ps button").forEach(b=>{const s=b.querySelector("small");s.style.fontSize="";let f=parseFloat(getComputedStyle(s).fontSize);const w=b.clientWidth-2,g=document.createRange();g.selectNodeContents(s);while(g.getBoundingClientRect().width>w&&f>9){f-=.5;s.style.fontSize=f+"px"}});
+ const h=document.querySelector("#view h1");if(!h)return;h.style.fontSize="";let f=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>h.clientWidth&&f>15){f-=1;h.style.fontSize=f+"px"}}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitTitle);addEventListener("resize",fitTitle);
 function party(){if(still||!window.confetti)return;try{for(const [x,angle] of [[0,72],[1,108]])confetti({particleCount:36,spread:26,angle,startVelocity:38,origin:{x,y:.9},colors:["#A52933","#c9a24a","#1f2a44","#f4f2ec"],disableForReducedMotion:false,zIndex:20})}catch(e){}}
 const figHTML=o=>fig({top:o.top,bot:o.bot,style:WS(),body:S.body,hair:hairR(),shoe:o.shoe,point:o.pt});
@@ -609,7 +635,7 @@ const R={
  use:()=>{const u=USE.find(x=>x[0]===S.use);
   return `${H(5,"어디에 입고 가세요?")}
   <div class="scene">${sceneHTML(u&&u[0])}</div>
-  <div class="places">${USE.map(x=>`<button class="pl ${S.use===x[0]?"on":""}" data-use="${x[0]}">${placeIcon(x[0])}${x[1]}</button>`).join("")}</div>
+  <div class="places">${USE.map(x=>`<button class="pl ${S.use===x[0]?"on":""}" data-use="${x[0]}">${placeIcon(x[0])}<span>${x[1]}</span><b class="pn">${scAt(x[0])}</b></button>`).join("")}</div>
   <button class="btn navy" data-act="unext">${S.use?"다음 "+LU.go:"장소를 눌러 주세요"}</button>`},
  chg:()=>{const st=stages(),g=S.stg||0,T=["① 지금","② 색 바꾸기","③ 완성"],a=sc(st.a),u=USE.find(x=>x[0]===S.use);
   const W=(o,cls,txt,chip,low,act,lab,ov="")=>`<div class="tabs">${T.map((t,j)=>`<button class="tb ${g===j?"on":""}" data-stg="${j}">${t}</button>`).join("")}</div>${box(figHTML(o),cls,1)}${ov}</div>
@@ -618,8 +644,8 @@ const R={
   /* 색 고르기 판: 칸마다 그 색으로 바꿨을 때 점수 · 가장 높은 칸 = 추천 */
   if(S.pal&&g<2){const o=g?st.b:st.a,p=S.pal,n0=sc(o),F={top:"top",bot:"bot",shoe:"shoe"}[p],L=palList(p,o).map(k=>[k,sc(Object.assign({},o,{[F]:k}))]),m=Math.max(...L.map(x=>x[1]));
    return W(o,"g"+p,`${partName(p)} ${p==="shoe"?SHOE[o.shoe][0]:C[o[F]][0]}`,P(n0+"점")+(g?df(n0-a):""),
-    `<div class="pal5 ${p==="shoe"?"ps":""}">${L.map(([k,n])=>`<button class="${o[F]===k?"on":""} ${n===m?"rec":""}" data-pc="${p}:${k}" style="background:${p==="shoe"?"#fff":C[k][1]}" aria-pressed="${o[F]===k}" aria-label="${p==="shoe"?SHOE[k][0]:C[k][0]} ${n}점${n===m?" 추천":""}">${p==="shoe"?`<span class="sv">${shoePic(k)}</span><small>${SHOE[k][2]==="sneaker"?"운동화":"구두"}</small>`:""}<b>${n}</b></button>`).join("")}</div>`,"pok","이 색으로")}
-  if(g===0)return W(st.a,"","지금 내 옷 점수",P(a+"점"),trio(st.a),"s1",st.O.length&&a<80?"하나만 바꿔 보기":"색 바꿔 보기");
+    `<div class="pal5 ${p==="shoe"?"ps":""}">${L.map(([k,n])=>`<button class="${o[F]===k?"on":""} ${n===m?"rec":""}" data-pc="${p}:${k}" style="background:${p==="shoe"?"#fff":C[k][1]}" aria-pressed="${o[F]===k}" aria-label="${p==="shoe"?SHOE[k][0]:C[k][0]} ${n}점${n===m?" 추천":""}">${p==="shoe"?`<span class="sv">${shoePic(k)}</span><small>${SHOE[k][2]==="sneaker"?"스니커즈":"로퍼"}</small>`:""}<b>${n}</b></button>`).join("")}</div>`,"pok","이 색으로")}
+  if(g===0)return W(st.a,"","지금 내 옷 점수",P(a+"점"),trio(st.a),"s1",st.O.length&&st.aB<(hairAdj(st.a)<0?90:80)?"하나만 바꿔 보기":"색 바꿔 보기");
   if(g===1){const cs=sc(st.b),man=S.rt||S.rb,cls=man?"":st.opt?(st.opt.f==="top"?"gtop":st.opt.f==="bot"?"gbot":"gshoe"):"";
    const card=(k,hex,sm,nm,n,rec)=>`<button class="op3 ${!man&&st.pick===k?"on":""}" data-pk="${k}" aria-pressed="${!man&&st.pick===k}">${rec?"<em>추천</em>":""}<small>${sm}</small><span><i style="background:${hex}"></i>${nm}</span><b>${n}점</b></button>`;
    const txt=man?"직접 고른 색":!st.O.length?"지금 색이 잘 맞아요":st.opt?`${josa(st.opt.part,"을","를")} ${josa(st.opt.name,"으로","로")}`:"지금 옷 그대로";
@@ -629,19 +655,19 @@ const R={
   const c=st.c,cs=sc(c),m=Math.max(...shoeRec().map(k=>sc(Object.assign({},c,{shoe:k}))));
   return W(c,"gshoe",(u?u[1]+"엔 ":"")+SHOE[c.shoe][0],P(cs+"점")+df(cs-a),
    `<div class="shoes3">${shoeList().map(k=>{const n=sc(Object.assign({},c,{shoe:k}));return `<button class="sh ${c.shoe===k?"on":""}" data-s="${k}" aria-pressed="${c.shoe===k}"><span class="sv">${shoePic(k)}</span>${SHOE[k][0]}<b>${n}점</b>${n===m&&shoeRec().includes(k)?"<em>추천</em>":""}</button>`}).join("")}</div>`,"s3","결과 보기")},
- res:()=>{const st=stages(),a=sc(st.a),c=sc(st.c),d=c-a,bd=badges(st),L=learned(st),o=st.c,q=Q(o),p=SRRules.parts(q.top,q.bottom,q.shoecolor,q.shoetype),up=advise(o);
+ res:()=>{const st=stages(),a=sc(st.a),c=sc(st.c),d=c-a,bd=badges(st),L=learned(st),o=st.c,q=Q(o),p=SRRules.parts(q.top,q.bottom,q.shoecolor,q.shoetype),hd=hairAdj(o),cut=SRRules.baseScore(q.top,q.bottom,q.shoecolor,q.shoetype)-c-wearCut()+hd,up=advise(o);
   return `${H(0,"오늘의 완성 코디")}
   <div class="tri ${triCols(st).length===1?"one1":""}">${triCols(st).map(([l,o],j,A)=>`<div class="col ${j===A.length-1?"fin":""}">${box(figHTML(o),"",1)}<b>${l.includes("완성")?"완성":l}</b></div></div>`).join("")}</div>
-  <div class="score v18"><div class="s1"><small>밸런스 점수</small>${d?`${a} → ${c}점 <b class="${d<0?"dn":""}">${d>0?"+":"−"}${Math.abs(d)}</b>`:`${c}점`}</div><span class="bdg">${tier(o).label}</span></div>
+  <div class="score v18"><div class="s1"><small>${moved(st)||"밸런스 점수"}</small>${d?`${a} → ${c}점 <b class="${d<0?"dn":""}">${d>0?"+":"−"}${Math.abs(d)}</b>`:`${c}점`}</div><span class="bdg">${tier(o).label.replace(/ 조합$/,"")}</span></div>
   ${up?`<button class="btn upbt" data-up="${up.key}"><i style="background:${up.hex}"></i><span>${josa(up.part,"을","를")} ${josa(up.name,"으로","로")} 바꿔보기</span><b>+${up.score-c}점</b></button>`:""}
   ${trio(o,"edit")}
   <button class="btn navy" data-act="save"><b class="stp">1</b>${LU.save} 이미지 저장</button>
   <a class="btn kakao" href="${LINKS.kakao}" target="_blank" rel="noopener"><b class="stp">2</b>${LU.kk} 카톡에 올리기</a>
-  <a class="btn" style="background:var(--navy);color:#fff" href="../style-pick/#t=${o.top}&b=${o.bot}&s=${o.shoe}" target="_blank" rel="noopener">이 코디 옷 보기 ${LU.go}</a>
-  <details><summary>${LU.tip} 왜 이 점수인가요?</summary><ul><li>${tier(o).desc}</li>${L.map(x=>`<li>${x}</li>`).join("")}<li>${whyFor(o.top,o.bot)}</li>
-   <li>위아래 밝기 ${p.light}/30 · 색 계열 ${p.family}/20 · 바지와 신발 ${p.shoe}/35 · 전체 균형 ${p.balance}/15${p.classic?` · 정석 조합 +${p.classic}`:""} (100점까지)</li>
-   <li>${o.bot==="dn"?"청바지는 「컬러 추천」의 추천 색을 따르고, 점수는 실버루키가 정한 기준이에요.":"「컬러 체크」와 같은 계산법이에요."} 옷 색 조합 점수이고 외모 · 나이 · 체형 평가가 아니에요.</li>
-   ${S.use?`<li>${USE.find(x=>x[0]===S.use)[1]}엔 ${dressy()?"구두":"운동화"}: 신발 종류는 장소로, 색은 점수로 골랐어요</li>`:""}${bd.length?`<li>받은 배지: ${bd.join(" · ")}</li>`:""}${S.body?`<li>체형 팁: ${BODY_TIP[S.body]}</li>`:""}</ul></details>
+  <a class="btn" style="background:var(--navy);color:#fff" href="../style-pick/#t=${o.top}&b=${o.bot}&s=${o.shoe}&w=${WS()}" target="_blank" rel="noopener">이 코디 옷 보기 ${LU.go}</a>
+  <details><summary>${LU.tip} 왜 이 점수인가요?</summary><ul>${moved(st)?`<li>달라진 점수: ${moved(st)}</li>`:""}<li>실버루키가 정한 스타일 기준이에요. 정답이 아니라 참고 점수예요.</li><li>${tier(o).desc}</li>${L.map(x=>`<li>${x}</li>`).join("")}<li>${whyFor(o.top,o.bot)}</li>${hd>0||(!hd&&HW()&&SRRules.COLOR_PROFILE[q.top].L<=40)?"<li>짙은 상의가 흰머리와 또렷하게 대비돼요</li>":hd<0?"<li>흰머리엔 짙은 상의가 더 또렷해요. 밝은 상의엔 어두운 겉옷을 걸쳐 보세요</li>":""}
+   <li>위아래 밝기 ${p.light}/30 · 색 계열 ${p.family}/20 · 바지와 신발 ${p.shoe}/35 · 전체 균형 ${p.balance}/15${p.classic?` · 정석 조합 +${p.classic}`:""} (100점까지)${hd?` · 흰머리 대비 ${hd>0?"+":"−"}${Math.abs(hd)}`:""}${cut>0?` · 덜 맞는 신발 −${cut}`:""}${wearCut()?` · 장소 −${wearCut()}`:""}</li>
+   <li>${o.bot==="dn"?"청바지는 「컬러 추천」의 추천 색을 따르고, 점수는 실버루키가 정한 기준이에요.":hd?"색은 「컬러 체크」와 같은 계산법에 흰머리 대비를 더했어요.":"색은 「컬러 체크」와 같은 계산법이에요."} 옷 색 조합 점수이고 외모 · 나이 · 체형 평가가 아니에요.</li>
+   ${S.use?`<li>${USE.find(x=>x[0]===S.use)[1]}엔 ${dressy()?"로퍼":"스니커즈"}: 장소와 안 맞는 신발은 12점 빼요</li>${wearCut()?`<li>${STY.find(x=>x[0]===WS())[1]} 옷차림은 ${USE.find(x=>x[0]===FITS[WS()][0])[1]}에 가장 잘 맞아서 여기선 ${wearCut()}점 뺐어요</li>`:""}`:""}${bd.length?`<li>받은 배지: ${bd.join(" · ")}</li>`:""}${S.body?`<li>체형 팁: ${BODY_TIP[S.body]}</li>`:""}</ul></details>
   <div class="row2"><button class="link" data-act="edit">다른 색</button><button class="link" data-act="copy">내용 복사</button><button class="link" data-act="restart">처음부터 다시</button></div>`},
  edit:()=>{const st=stages(),c=st.c,tops=[...new Set([S.top,...SRRules.TOP_OPTIONS.map(n=>CK[n])])],bots=[...new Set([...BOTS,c.bot,"cr","wh"])].slice(0,10);
   return `${H(0,"색을 눌러 바꿔 보세요")}
@@ -715,7 +741,7 @@ async function makeCard(){const c=document.createElement("canvas");c.width=1080;
  const l1=`${C[st.c.top][0]} ${pieceOf(w)} + ${botN(st.c.bot)} + ${SHOE[st.c.shoe][0]}`;
  g.fillStyle="#1a1917";fit(l1,50,935,"900");g.fillText(l1,75,1152);
  g.fillStyle="#A52933";g.font="900 38px "+F;g.fillText((STY.find(s=>s[0]===w)||STY[4])[1]+" · "+((USE.find(u=>u[0]===S.use)||USE[1])[1]),75,1214);
- g.fillStyle="#33302b";g.font="800 28px "+F;g.textAlign="right";g.fillText("색 조합 점수 · 외모 평가 아님",1018,1212);
+ g.fillStyle="#33302b";g.font="800 28px "+F;g.textAlign="right";g.fillText("색 · 장소 점수 · 외모 평가 아님",1018,1212);
  g.fillStyle="#1f2a44";g.fillRect(0,1262,1080,88);g.fillStyle="#fff";g.font="800 32px "+F;g.fillText("doosonmoa55-ai.github.io",1030,1318);
  g.textAlign="left";g.fillStyle="#e3bd62";g.font="900 40px "+F;g.fillText("실버루키 스타일랩",50,1321);
  return c}
@@ -728,17 +754,15 @@ function openOut(){return new Promise(r=>{let out=false;const h=()=>{if(document
  setTimeout(()=>{document.removeEventListener("visibilitychange",h);r(out||document.hidden)},2500)})}
 const backURL=()=>location.origin+location.pathname+"#r="+encodeURIComponent(JSON.stringify(packState()));
 async function save(){if(KT){if(await openOut())return;cardView(await cardFile(),true);return}
- if(WV&&!IOS&&await SRAPP.jump(SRAPP.chrome(backURL())))return;   /* 인스타 등: 크롬으로 넘겨 거기서 저장 */
- const f=await cardFile();if(IOS&&await share(f))return;
- if(WV&&IOS&&await SRAPP.jump("x-safari-"+backURL()))return;
+ const f=await cardFile();if(IOS&&await share(f)){cardView(f,false);return}
  cardView(f,WV)}
 const dataURL=f=>new Promise((r,x)=>{const d=new FileReader();d.onload=()=>r(d.result);d.onerror=x;d.readAsDataURL(f)});
 function cardView(f,cap){const old=document.querySelector(".ov");if(old)old.remove();const url=URL.createObjectURL(f),o=document.createElement("div");o.className="ov";
- o.innerHTML=`<img src="${url}" alt="내 코디 이미지">${cap?'<p>메뉴 ⋮ 에서 브라우저로 열면<br>저장됩니다</p>':IOS?'<button class="btn navy" data-z="s" style="max-width:320px">저장하기</button>':`<a class="btn navy" data-z="s" style="max-width:320px" href="${url}" download="${f.name}">저장하기</a>`}<button class="btn line" data-z="x" style="max-width:320px">닫기</button>`;
+ o.innerHTML=`<img src="${url}" alt="내 코디 이미지">${cap?'<p>그림을 길게 눌러 저장하세요</p>':IOS?'<button class="btn navy" data-z="s" style="max-width:320px"><b class="stp">1</b>저장하기</button>':`<a class="btn navy" data-z="s" style="max-width:320px" href="${url}" download="${f.name}"><b class="stp">1</b>저장하기</a>`}<a class="btn kakao" href="${LINKS.kakao}" target="_blank" rel="noopener" style="max-width:320px">${cap?"":`<b class="stp">2</b>`}${LU.kk} 카톡에 올리기</a><button class="btn line" data-z="x" style="max-width:320px">닫기</button>`;
  const s=o.querySelector("[data-z=s]");if(s)s.onclick=IOS?async()=>{if(!await share(f)){const p=document.createElement("p");p.textContent="그림을 길게 눌러 저장하세요";s.replaceWith(p)}}:()=>toast("갤러리에서 확인하세요");
- /* 넘어가지 못했을 때: 메뉴로 열어도 이 코디가 그대로 나오게 주소에 담고, 꾹 눌러 저장도 되게 그림을 바꿔 둠 */
- if(cap){history.replaceState(history.state,"",backURL());dataURL(f).then(d=>{o.querySelector("img").src=d}).catch(()=>{})}
- o.querySelector("[data-z=x]").onclick=()=>{if(cap)history.replaceState(history.state,"",location.pathname);o.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)};document.body.appendChild(o)}
+ /* 앱 안 창: 길게 눌러 저장되게 그림 자체를 넣음(v43) */
+ if(cap){dataURL(f).then(d=>{o.querySelector("img").src=d}).catch(()=>{})}
+ o.querySelector("[data-z=x]").onclick=()=>{o.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)};document.body.appendChild(o)}
 function summary(){const st=stages(),w=WS();return `[실버루키 아빠 코디]\n지금: ${C[S.top][0]} 상의 + ${botN(S.bot)}\n완성: ${C[st.c.top][0]} ${pieceOf(w)} + ${botN(st.c.bot)} + ${SHOE[st.c.shoe][0]} (${(STY.find(s=>s[0]===w)||STY[4])[1]})\n밸런스 점수: ${sc(st.a)} → ${sc(st.c)} (${tier(st.c).label})\n체형: ${(BODY.find(b=>b[0]===S.body)||["","미선택"])[1]} · 흰머리: ${(HAIR.find(h=>h[0]===S.hair)||["","미선택"])[1]} · 자리: ${(USE.find(u=>u[0]===S.use)||["","미선택"])[1]}`}
 function copy(t){const ok=()=>toast("복사했어요 · 카톡 채팅에 붙여 넣으세요");
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb();
