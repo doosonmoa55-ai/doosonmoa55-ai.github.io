@@ -109,7 +109,7 @@ dialog{border:0;padding:0;width:100%;max-width:520px;max-height:94dvh;margin:aut
 .lks .lk:last-child svg{color:#ffda91}
 .pick .lks .lk:active{transform:translateY(2px);box-shadow:none}
 @media(max-width:349px){.pick .lks .lk{gap:4px;font-size:16px}.lks svg{width:19px}.pick button.b{padding:7px 10px;gap:8px}}
-</style><link rel="preload" as="image" href="img/profile8.webp" fetchpriority="low"><style>.photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}.portrait{background:white;color:#11283a;font-size:clamp(16px,4.6vw,20px);font-weight:800;border:1px solid #cecac1;border-radius:16px;padding:0 0 10px;overflow:hidden}.portrait span{display:block;background:url(img/profile8.webp) no-repeat;background-size:400% auto;aspect-ratio:1.12;margin:0 auto 9px}.photos.b span{aspect-ratio:1/2;width:min(100%,max(78px,14svh));border-radius:8px}.photos.b button{background:#f1eee9}.portrait.on,.portrait:focus-visible{outline:3px solid #163454;outline-offset:1px}.portrait:active{background:#142d42;color:white}</style></head>
+</style><link rel="preload" as="image" href="img/profile8.webp" fetchpriority="low"><style>.photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}.portrait{background:white;color:#11283a;font-size:clamp(16px,4.6vw,20px);font-weight:800;border:1px solid #cecac1;border-radius:16px;padding:0 0 10px;overflow:hidden}.portrait span{display:block;background:url(img/profile8.webp) no-repeat;background-size:400% auto;aspect-ratio:1.12;margin:0 auto 9px}.photos.b span{background-image:url(img/body-natural.webp);aspect-ratio:1/2;width:min(100%,max(78px,14svh));border-radius:8px}.photos.b button{background:#f1eee9}.portrait.on,.portrait:focus-visible{outline:3px solid #163454;outline-offset:1px}.portrait:active{background:#142d42;color:white}</style></head>
 <body><div class="app"><header id="hd"></header><main id="m" aria-live="polite"></main></div><dialog id="d"></dialog>
 <script>
 /* 앱 안 창에서 바깥 링크 열기: 옷 추천(style-pick)과 같은 처리 */
@@ -184,7 +184,7 @@ function order5(n){const o=kv("sr_ord")||{};if(o[n]&&o[n].length===SK.length&&o[
 const likes=()=>kv("sr_like")||[],count=(a,b)=>{const c=kv("sr_cnt")||{};(c[a]=c[a]||{})[b]=(c[a][b]||0)+1;kv("sr_cnt",c)};
 /* ---------- 나한테 뭐가 어울릴까: 묻는 것 ---------- */
 const Q=[["h","지금 머리색은?",Object.entries(HAIR).map(([k,v])=>[k,v[0],"",v[1]])],
- ["b","신경 쓰이는 곳은?",[["be","배",  "편하게 가리고 싶어요",BODY],["le","다리 길이","길어 보이고 싶어요",LEG],["th","마른 몸","든든해 보이고 싶어요",MAN],["no","딱히 없어요","",OK]]],
+ ["b","어떻게 입고 싶으세요?",[["be","배를 편하게",  "편하게 가리고 싶어요",BODY],["le","다리를 길게","길어 보이고 싶어요",LEG],["th","어깨를 넓게","든든해 보이고 싶어요",MAN],["no","자연스럽게","",OK]]],
  ["p","어디 가세요?",[["work","출근 · 약속","",BAG],["party","모임 · 식사","",CUP],["trip","주말 · 카페","",TREE],["home","산책 · 집 근처","",HOME]]],
  ["m","주로 어떻게 다니세요?",[["car","운전해요","차를 자주 타고 내려요",CAR],["bus","지하철 · 버스","",BUS],["walk","많이 걸어요","",WALK]]],
  ["k","어떤 느낌이 좋으세요?",Object.entries(STY).map(([k,v])=>[k,v[0],"",v[2]])]];
