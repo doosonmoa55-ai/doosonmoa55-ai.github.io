@@ -156,7 +156,7 @@ dialog{border:0;padding:0;width:100%;max-width:520px;max-height:94dvh;margin:aut
 .toneGrid.foot button{gap:10%;font-size:20px}
 .foot .mini{width:clamp(86px,calc(33svh - 80px),160px)}
 .closetColors .btn:disabled{background:#e2e0db;color:#505964}
-</style></head>
+</style><style>.pop a.premium{background:#e1e9ef;color:#13283d}.pop .premium small{color:#33475a}.pop a{word-break:keep-all}.pop a small{line-height:1.22}.pop{width:max(121%,155px)}.pop strong{font-size:16px}.pop strong+small:not(.nt){display:none}.buy2.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.buy2.n2 a{padding:9px 4px;word-break:keep-all}.buy2.n2 small{font-size:14px}</style></head>
 <body><div class="app"><header id="hd"></header><main id="m" aria-live="polite"></main></div><dialog id="d"></dialog>
 <script>
 /* 앱 안 창에서 바깥 링크 열기: 옷 추천(style-pick)과 같은 처리 */
@@ -192,7 +192,31 @@ const PX={"31.0":["무신사 스탠다드","남색 · 베이식 블레이저","h
 const NOTE={"https://www.musinsa.com/curator/goods/30CsFbqg":"등에 큰 로고 · 깃 없는 목"},noteOf=g=>g.map(x=>x&&NOTE[x[2]]).find(Boolean)||"";
 /* 그림 이름: 바뀐 그림은 새 이름이라 예전 그림이 남지 않음 */
 const IM=(k,n)=>`img/${k}${n}${{35:"w",39:"b"}[n]||""}.webp`;
-const srg=n=>n&&PX[n.p]?[PX[n.p],null]:(SRG[SRA[n.name||n]||n.name||n]||[null,null]).map(x=>x&&x[3]?x:null);
+// Two tiers. Keep the original affiliate records intact for future replacements.
+const tierOK=x=>x&&x[3]===1&&/^https:\/\/www\.musinsa\.com\/curator\/goods\/[A-Za-z0-9]+$/.test(x[2]);
+const tierItem=(g,label)=>tierOK(g)?[g[0],label,g[2],1]:null;
+const tierPairs={
+ "진갈색 로퍼":[tierItem(PX["31.3"],"엘칸토 · D브라운 스웨이드"),tierItem(PX["33.3"],"락포트 · 진갈색 페니")],
+ "검정 로퍼":[tierItem(PX["32.3"],"무신사 스탠다드 · 검정"),tierItem(PX["42.3"],"락포트 · 검정")],
+ "흰 스니커즈":[tierItem(PX["35.3"],"캘빈클라인 진 · 흰색"),SRG["흰 스니커즈"][1]],
+ "검정 롱코트":[tierItem(SRG["검정 롱코트"][0],"지오지아 · 체스터 BK"),tierItem(PX["42.0"],"앤드지 · 발마칸 BK")],
+ "갈색 니트":[tierItem(PX["39.1"],"더니트컴퍼니 · 다크브라운"),tierItem(SRG["갈색 니트"][1],"폴로 랄프 로렌 · 갈색 케이블")],
+ ...Object.fromEntries([["회색","그레이","그레이"],["남색","네이비","네이비"],["검정","블랙","블랙"],["흰색","아이보리","크림"]].map(([n,a,b])=>[n+" 니트",[tierItem(PX["34.1"],"더니트컴퍼니 · 워셔블 "+a),tierItem(SRG["회색 니트"][1],"더니트컴퍼니 · 캐시미어 "+b)]]))
+};
+const srg=n=>{
+ const key=SRA[n.name||n]||n.name||n,one=PX[n.p],base=SRG[key]||[null,null];
+ let pair=tierPairs[key]||base;
+ if(one&&!pair.some(x=>tierOK(x)&&x[2]===one[2])){
+ const premium=["스노우피크","빈폴 멘","락포트"].includes(one[0]);
+ const item=tierItem(one,one[0]+" · "+one[1]);
+ pair=premium?[null,item]:[item,null];
+ }
+ return pair.map((x,i)=>{
+ if(!tierOK(x)||i&&x[2]===pair[0]?.[2])return null;
+ const detail=x[0]==="무신사 스탠다드"&&!x[1].startsWith("무신사")?"무신사 스탠다드 · "+x[1]:x[1];
+ return [i?"프리미엄":"기본",detail,x[2],1]
+ })
+};
 const srFee=g=>{const a=g.filter(x=>x&&x[3]);return a.length?`<p class="fee">${g.filter(Boolean).length>1&&a.length===1?`「${a[0][0]}」 버튼은 `:""}무신사 큐레이터 활동의 일환으로, 구매가 발생할 시 실버루키가 일정 수수료를 제공받습니다.</p>`:""};
 const srBtn=g=>{const l=g.filter(Boolean);return l.length?`<div class="buy2 n${l.length}">${g.map((x,i)=>x?`<a class="bb ${i?"bp":"ba"}" href="${x[2]}" target="_blank" rel="${x[3]?"sponsored ":""}noopener"><b>${x[0]}</b><small>${x[1].replace(" · ","<br>")}</small></a>`:"").join("")}</div>`:""};
 const SH={s:["흰 스니커즈","#f7f5ef","신발"],d:["진갈색 로퍼","#4a3326","로퍼"],k:["검정 로퍼","#1e1e1f","로퍼"]};
@@ -329,7 +353,7 @@ function dayMix(i){if(DAY[i][7]){const [o,t,b,s]=look("d:"+i).it.map(x=>({id:"d_
  return {v:"mix",b:PANT.find(p=>p.name===b).id,ot,os,oo,t:ot.id,s:os.id,o:oo.id,tab:"top"}}
 /* 상품 버튼: 제휴가 확인된 것만. 없으면 + 도 만들지 않음 */
 const dayBuy=n=>srg(n).filter(x=>x&&x[3]);
-const hot=it=>`<div class="hot">${it.map((x,i)=>{const n=x.name,g=dayBuy(x);return g.length?`<div class="region r${i}" style="top:${[1,30,52,73][i]}%;height:${[29,22,21,26][i]}%"><button class="spot" aria-label="${n} 비슷한 상품 보기" aria-expanded="false"><b>+</b></button><div class="pop"><strong>${n}</strong><small>비슷한 상품</small>${noteOf(g)?`<small class="nt">${noteOf(g)}</small>`:""}${g.map(x=>`<a href="${x[2]}" target="_blank" rel="sponsored noopener">${x[0]}<small>${x[1]}</small></a>`).join("")}</div></div>`:""}).join("")}</div>`;
+const hot=it=>`<div class="hot">${it.map((x,i)=>{const n=x.name,g=dayBuy(x);return g.length?`<div class="region r${i}" style="top:${[1,30,52,73][i]}%;height:${[29,22,21,26][i]}%"><button class="spot" aria-label="${n} 비슷한 상품 보기" aria-expanded="false"><b>+</b></button><div class="pop"><strong>${n}</strong><small>비슷한 상품</small>${noteOf(g)?`<small class="nt">${noteOf(g)}</small>`:""}${g.map(x=>`<a href="${x[2]}" target="_blank" rel="sponsored noopener" class="${x[0]==="프리미엄"?"premium":"basic"}">${x[0]}<small>${x[1]}</small></a>`).join("")}</div></div>`:""}).join("")}</div>`;
 const hotOff=k=>document.querySelectorAll(".region.active").forEach(x=>{if(x!==k){x.classList.remove("active");x.firstChild.setAttribute("aria-expanded","false")}}),hotOn=x=>{hotOff(x);x.classList.add("active");x.firstChild.setAttribute("aria-expanded","true")};
 document.addEventListener("pointerover",e=>{const x=e.target.closest(".region");if(x&&e.pointerType==="mouse"&&!x.contains(e.relatedTarget))hotOn(x)});
 document.addEventListener("pointerout",e=>{const x=e.target.closest(".region");if(x&&e.pointerType==="mouse"&&!x.contains(e.relatedTarget)&&!x.querySelector("a:focus-visible"))hotOff()});
