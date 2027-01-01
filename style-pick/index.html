@@ -146,6 +146,16 @@ dialog{border:0;padding:0;width:100%;max-width:520px;max-height:94dvh;margin:aut
 .pad.daily .stand{height:min(118vw,calc(100svh - 306px),590px);min-height:220px}
 .pad .three+.closet{margin-top:2px}
 @media(max-height:610px){.palette .tabs,.palette .board{position:static}.palette .hint{display:none}}
+</style><style>
+.toneGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.toneGrid button{display:flex;position:relative;justify-content:center;align-items:center;gap:6px;background:#eee9df;border-radius:15px;border:1px solid #d9d3c8;color:#11283a;font-weight:800;font-size:clamp(16px,4.6vw,19px);padding:4px 2px}
+.toneGrid .mini{width:min(54%,max(54px,calc(25svh - 60px)));height:auto}
+.toneGrid button[aria-pressed=true]{border-color:#122a3e;box-shadow:inset 0 0 0 2px #122a3e;background:#e0e8ee}
+.toneGrid button[aria-pressed=true]:after{content:"✓";position:absolute;right:5px;top:5px;background:#122a3e;color:white;border-radius:50%;width:21px;line-height:21px;font-size:14px}
+.toneGrid.foot{grid-template-columns:1fr}
+.toneGrid.foot button{gap:10%;font-size:20px}
+.foot .mini{width:clamp(86px,calc(33svh - 80px),160px)}
+.closetColors .btn:disabled{background:#e2e0db;color:#505964}
 </style></head>
 <body><div class="app"><header id="hd"></header><main id="m" aria-live="polite"></main></div><dialog id="d"></dialog>
 <script>
@@ -195,7 +205,7 @@ function look(k){
  if(k[0]==="d"&&k[1]===":"){const i=+k.slice(2),x=DAY[i];return {k,day:i,src:IM("daily",i+1),fig:IM("look",i+1),it:["out","top","bot","shoe"].map((s,j)=>mk(s,x[j+2],HX(x[j+2]),"")).map((y,j)=>x[7]?{...y,hex:x[7][j][0],kind:x[7][j][1],p:i+"."+j}:y),say:x[1]}}
  if(k==="coat")return {k,src:"img/coat_cut.webp",it:[oI("half","bk"),mk("top","하늘색 셔츠",C.sk[1],"셔츠"),bI("gy"),sI("k")],say:"검정 하프코트에 하늘색 셔츠"};
  if(k[0]==="n"&&k[1]===":"){const [y,f,t]=k.slice(2).split("_"),[o,b]=DR[y+"_"+f][t].split("_");return {k,src:PI+"n_"+k.slice(2)+".webp",y,o,it:[oI(y,o),tI(t),bI(b),sI(f)],say:`${C[o][0]} ${OT[y]}에 ${C[t][0]} 니트`}}
- if(k[0]==="f"){const [,ou,r]=k.split(":"),[t,b,s]=r.split("_"),[y,o]=ou?ou.split("_"):[];return {k,flat:[y,o,t,b,s],it:[...(o?[oI(y,o)]:[]),tI(t),bI(b),sI(s)],say:o?`${C[o][0]} ${OT[y]}에 ${C[t][0]} 니트`:`${C[t][0]} 니트에 ${pc(b)}`}}
+ if(k[0]==="f"){const [,ou,r]=k.split(":"),[t,b,s]=r.split("_"),[y,o]=ou?ou.split("_"):[];const pic={"f::nv_gy_k":0,"f::wh_ch_k":1,"f::bu_bk_k":2,"f:half_tp:wh_nv_d":4,"f:half_tp:bk_gy_d":5,"f:wk_br:wh_nv_d":6,"f:wk_br:sk_dn_s":7}[k];return {k,...(pic==null?{flat:[y,o,t,b,s]}:{src:"img/outfit17-"+pic+".webp"}),it:[...(o?[oI(y,o)]:[]),tI(t),bI(b),sI(s)],say:o?`${C[o][0]} ${OT[y]}에 ${C[t][0]} 니트`:`${C[t][0]} 니트에 ${pc(b)}`}}
  const [t,b,s]=k.split("_");return {k,src:PI+"look_"+k+".webp",it:[tI(t),bI(b),sI(s)],say:`${C[t][0]} 니트에 ${pc(b)}`,collar:s==="d"}}
 /* ---------- 그림 ---------- */
 const KNIT="M17 8 8 12 3 34l7 2 3-12v17h22V24l3 12 7-2-5-22-9-4c-2 4-12 4-14 0Z";
@@ -342,7 +352,7 @@ const V={
  home:()=>`<div class="hero"><img src="img/hero.webp" alt="남색 재킷과 하늘색 셔츠를 입은 실버루키" fetchpriority="high"><div><h1>오늘<br>뭐 입지?</h1><p>내 옷으로 시작하는<br>중년 남자 코디</p></div></div>
  <div class="choices">${[[{v:"kind"},L(HANG,26),"내 옷으로 코디"],[{v:"q",n:0,a:{}},L(MAN,26),"나한테 맞는 옷"],[MIX0,'<svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2" fill="#7397b9" stroke="none"/><rect x="13" y="3" width="8" height="8" rx="2" fill="#ad5962" stroke="none"/><rect x="3" y="13" width="8" height="8" rx="2" fill="#d2aa68" stroke="none"/><rect x="13" y="13" width="8" height="8" rx="2" fill="#173651" stroke="none"/></svg>',"옷 색 바꿔보기"],[{v:"today"},'<svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></svg>',"오늘의 코디"]].map(([to,ic,label])=>`<button ${J(to)}>${ic}<b>${label}</b></button>`).join("")}</div>`,
  kind:()=>`<div class="pad in"><h2>어떤 옷으로 시작할까요?</h2><div class="g2 closet">${Object.entries(KIND).map(([k,x])=>`<button class="cell${S.k===k?" on":""}" ${J({v:"col",k})}><img src="img/closet-${k}.webp" alt=""><span>${x[0]}<i aria-hidden="true">›</i></span></button>`).join("")}</div></div>`,
- col:()=>{const [n,ic,cs]=KIND[S.k],c=S.c;return `<div class="pad dark in"><h2>${n} 색은?</h2><div class="dial"><div class="face">${icon(S.k==="shoe"&&c==="wh"?"신발":ic,c?C[c][1]:"#aab6c0")}</div></div><p class="nm">${c?(c==="dn"?"청바지":C[c][0]+" "+n):"아래에서 색을 누르세요"}</p><div class="chips${cs.length<7&&cs.length!==4?" n3":""}">${cs.map(x=>`<button data-c="${x}" aria-pressed="${x===c}"><i style="--c:${C[x][1]}"></i>${x==="dn"?"청색":C[x][0]}</button>`).join("")}</div>${c?`<button class="sil" ${J({v:"res",k:S.k,c,i:0})}>${S.k==="top"?"어울리는 바지 보기":"어울리는 코디 보기"}</button>`:""}</div>`},
+ col:()=>{const [n,ic,cs]=KIND[S.k],c=S.c,type=x=>({top:"knit",bot:x==="dn"?"jean":"slack",out:x==="br"?"wk":"half",shoe:x==="wh"?"sneak":"loafer"})[S.k];return `<div class="pad in closetColors"><h2>${n} 색을 골라보세요</h2><div class="toneGrid ${cs.length===3?"foot":""}">${cs.map(x=>`<button data-c="${x}" aria-pressed="${x===c}">${thumb({kind:type(x),hex:C[x][1]})}<span>${x==="dn"?"청바지":C[x][0]}</span></button>`).join("")}</div><button class="btn p" ${c?J({v:"res",k:S.k,c,i:0}):"disabled"}>${c?(S.k==="top"?"어울리는 바지 보기":"어울리는 코디 보기"):"색을 선택해 주세요"}</button></div>`},
  res:()=>{const r=set(),i=S.i||0,ls=r.ks.map(look),l=ls[i],bk=l.it.some(x=>x.slot!=="bot"&&x.slot!=="shoe"&&/^검정/.test(x.name));
   return `<div class="pad in"><h2>${S.a?"이렇게 입어 보세요":(S.c==="dn"?"청바지":C[S.c][0]+" "+KIND[S.k][0])+", 이렇게 입으세요"}</h2><div class="three${S.a?" lo":""}">${ls.map((x,j)=>`<button class="look${j===i?" on":""}" data-i="${j}" aria-pressed="${j===i}"><span class="im">${im(x)}</span><b>${r.nm[j]}</b></button>`).join("")}</div>
 ${closet(l)}<button class="btn p" ${J({...S,v:missing(l).length?"buy":"have"})}>${missing(l).length?`없는 옷 ${missing(l).length}개 보기`:"이대로 입기"}</button>
