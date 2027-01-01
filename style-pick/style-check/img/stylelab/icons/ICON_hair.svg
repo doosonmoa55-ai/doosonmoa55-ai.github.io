@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">흰머리</title>
+  <path fill="#1E3157" d="M128 25c-57 0-93 39-93 96 0 18 3 34 9 47 4 9 13 14 23 14h9v-58c0-18 9-37 25-45 11-6 21-4 30 3 11-10 25-14 40-9 21 7 33 27 33 50v59h7c10 0 19-6 23-15 5-13 8-28 8-46 0-57-36-96-93-96Zm-50 166c9 24 27 40 50 40s41-16 50-40H78Z"/>
+  <path fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" d="m86 67 15-18m12 15 12-24m15 24 15-19m14 30 17-13"/>
+</svg>
